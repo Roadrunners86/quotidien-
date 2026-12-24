@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-25T00:23:27.269588+01:00",
+  "generatedLabel": "25.12.2026 00:23",
+  "yesterdayLabel": "24.12.2026",
+  "weather": {
+    "source": "Open-Meteo (GitHub)",
+    "echallens": {
+      "temp": 6,
+      "desc": "Nuageux"
+    },
+    "lausanne": {
+      "temp": 7,
+      "desc": "Nuageux"
+    },
+    "suisse": {
+      "temp": 7,
+      "desc": "Pluie/Averses"
+    },
+    "week": "Prévision 7 jours (Echallens) : min 0°C / max 9°C (Open-Meteo)."
+  },
+  "pollen": {
+    "season": false,
+    "items": []
+  },
+  "skiTemps": {
+    "villars": 5,
+    "glacier3000": 5,
+    "leysin": 4,
+    "mosses": 4,
+    "rochersdenaye": 2,
+    "stcergue": 6,
+    "ladole": 3,
+    "rasses": 4,
+    "valleedejoux": 3,
+    "anzere": 2,
+    "belalp": 3,
+    "eischoll": 6,
+    "dentblanche": 1,
+    "grimentz": 2,
+    "gspon": 5,
+    "jeizinen": 5,
+    "lauchernalp": 2,
+    "marecottes": 4,
+    "leukerbad": 5,
+    "mayens": 3,
+    "moosalp": 2,
+    "nax": 7,
+    "ovronnaz": 6,
+    "rosswald": 2,
+    "saasalmagell": 2,
+    "saasfee": 2,
+    "stluc": 3,
+    "unterbaech": 6,
+    "vercorin": 3,
+    "visperterminen": 5,
+    "crans": 4
+  },
+  "news": {
+    "source": "live",
+    "sourceLabel": "RTS Info & Sport (flux officiels · 25.12.2026 00:23)",
+    "date": "25.12.2026 00:23",
+    "ch": [
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/emeline-gigaud-meilleure-sommeliere-de-suisse-ses-conseils-29458486.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Emeline Gigaud: \"Tant que je n'ai pas goûté un plat, je ne pense pas au vin\"</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/conseil-federal-que-racontent-les-cartes-de-v-ux-2026-29457910.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les cartes de vœux du Conseil fédéral, petit miroir de l'état d'esprit des ministres</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/13e-rente-avs-un-elan-de-solidarite-citoyenne-s-organise-en-suisse-29458265.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Renoncer à sa 13ᵉ rente AVS: les initiatives de solidarité se multiplient</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/cyberattaques-l-ofae-recommande-une-reserve-d-argent-liquide-29457931.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Face aux cyberattaques, Berne recommande de constituer des réserves d'argent liquide</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/data-centers-des-elus-demandent-une-strategie-nationale-29457348.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Des élus veulent une stratégie nationale sur le développement des data centers en Suisse</strong></a> <span class=\"muted\">(23 Dec 2026)</span>"
+    ],
+    "world": [
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/cuba-donald-trump-tranchera-sous-peu-sur-une-eventuelle-attaque-29458846.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Donald Trump décidera dans les prochaines semaines d'une éventuelle attaque contre Cuba</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/explosion-en-serbie-un-vaste-elan-de-solidarite-s-organise-29458733.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Après l'explosion d'une usine en Serbie, un vaste élan de solidarité s'organise</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/yemen-les-houthis-s-emparent-d-un-sommet-et-menacent-taez-29458775.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Au Yémen, les Houthis prennent un sommet stratégique et resserrent l'étau sur Taëz</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/etats-unis-une-tempete-hivernale-paralyse-les-transports-29458368.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Neige, vent et pluies torrentielles: le ciel se déchaîne sur les Américains avant Noël</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/bethleem-noel-s-ouvre-avec-peu-de-touristes-etrangers-29458657.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Noël s'ouvre à Bethléem, où les touristes étrangers se font plus rares</strong></a> <span class=\"muted\">(24 Dec 2026)</span>"
+    ],
+    "sport": [
+      "<a href=\"https://www.rts.ch/sport/football/2026/article/fc-aarau-giorgio-contini-nomme-entraineur-jusqu-en-2028-29458709.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Challenge League - Giorgio Contini, ancien assistant de Murat Yakin, prend les commandes d'Aarau</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/football/2026/article/afonso-figueiredo-l-ex-rennais-sur-la-voie-de-la-guerison-29458685.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Football - Après un accident cardiaque, Afonso Figueiredo est sur la voie de la guérison</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-giancarlo-chanton-renforce-le-hc-davos-29458557.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Giancarlo Chanton renforce le HC Davos</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/football/2026/article/union-berlin-28-500-fans-chantent-noel-dans-le-stade-29458541.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Bundesliga - A Berlin, le stade de l'Union se transforme en chorale de Noël</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/hc-bienne-l-attaquant-finlandais-otto-koivula-s-engage-29458470.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>National League - Bienne enrôle un nouvel étranger, Otto Koivula, alors qu'Emil Pettersson arrivera en juin 2027</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/ski/2026/article/ski-alpin-loic-meillard-brille-egloff-et-zenhausern-se-decouvrent-29458177.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Tout Schuss! - Loïc Meillard signe sa 1re victoire de la saison, Selina Egloff et Ramon Zenhäusern se découvrent</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/autres-sports/2026/article/flop-5-de-l-annee-sportive-2026-odermatt-hockey-et-italie-29452409.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Décryptage - L'équipe nationale de hockey, Odermatt, la \"Squadra azzurra\": voici notre flop-5 de l'année sportive 2026</strong></a> <span class=\"muted\">(24 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/ski/2026/article/madonna-di-campiglio-tanguy-nef-prend-la-3e-place-du-slalom-29458278.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Slalom de Madonna di Campiglio - Tanguy Nef 3e: \"un merveilleux cadeau de Noël\"</strong></a> <span class=\"muted\">(23 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/national-league-geneve-servette-et-bienne-s-imposent-29457971.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>National League - Genève-Servette et Bienne terminent 2026 sur une bonne note</strong></a> <span class=\"muted\">(23 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/national-league-ajoie-s-impose-5-0-sur-la-glace-de-lausanne-29457965.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>National League - Ajoie boucle 2026 par un net succès à Lausanne</strong></a> <span class=\"muted\">(23 Dec 2026)</span>"
+    ]
+  },
+  "sports": [
+    {
+      "league": "🏒 NHL (heure suisse)",
+      "date": "24.12.2026",
+      "status": "offline",
+      "label": "Indisponible",
+      "matches": [],
+      "emptyText": "Erreur lors de la récupération (HTTPError)."
+    },
+    {
+      "league": "🇨🇭 Super League (CH)",
+      "date": "24.12.2026",
+      "status": "offline",
+      "label": "Indisponible",
+      "matches": [],
+      "emptyText": "Erreur lors de la récupération (HTTPError)."
+    },
+    {
+      "league": "⚽ Liga Portugal",
+      "date": "24.12.2026",
+      "status": "offline",
+      "label": "Indisponible",
+      "matches": [],
+      "emptyText": "Erreur lors de la récupération (HTTPError)."
+    },
+    {
+      "league": "🏒 National League (CH)",
+      "date": "24.12.2026",
+      "status": "offline",
+      "label": "Hors ligne",
+      "matches": [],
+      "emptyText": "Pas d'API publique ouverte pour la National League (CH)."
+    }
+  ],
+  "standings": {},
+  "errors": []
+}
