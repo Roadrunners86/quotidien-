@@ -1,0 +1,17 @@
+{
+  "name": "Quotidien",
+  "short_name": "Quotidien",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111c30'/%3E%3Ccircle cx='256' cy='230' r='76' fill='%23f59e0b'/%3E%3Cpath d='M90 340 L180 275 L250 315 L330 265 L422 330 L422 410 L90 410 Z' fill='%23ea580c'/%3E%3Cpath d='M90 355 Q230 410 422 340 L422 385 Q230 445 90 390 Z' fill='%23fcd34d'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
