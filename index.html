@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Quotidien — v20</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #059669;
+    --accent-light: #d1fae5;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 40px;
+  }
+  header {
+    background: #0f172a; color: #fff; padding: 14px 16px 12px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand span { font-size: 0.72rem; background: #334155; padding: 2px 7px; border-radius: 99px; font-weight: 600; color: #cbd5e1; }
+  .sync-meta { font-size: 0.73rem; color: #94a3b8; margin-top: 4px; }
+  .toolbar { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 10px; padding: 8px 12px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: opacity .15s, transform .1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-soft { background: var(--primary-light); color: var(--primary); }
+  .btn-warn { background: var(--warn-light); color: #92400e; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 5px 9px; font-size: 0.75rem; border-radius: 8px; }
+  .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+  .back-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nav-card {
+    background: var(--card); border-radius: var(--radius); padding: 18px 14px;
+    box-shadow: var(--shadow); cursor: pointer; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px; transition: transform .12s, border-color .15s;
+  }
+  .nav-card:active { transform: scale(0.98); border-color: var(--primary); }
+  .nav-icon { font-size: 1.8rem; }
+  .nav-title { font-weight: 700; font-size: 0.98rem; }
+  .nav-desc { font-size: 0.76rem; color: var(--muted); }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .card-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+  .badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 2px 7px;
+    border-radius: 99px; background: var(--primary-light); color: var(--primary);
+  }
+  .badge-green { background: var(--accent-light); color: #065f46; }
+  .badge-amber { background: var(--warn-light); color: #92400e; }
+  .badge-gray { background: #e2e8f0; color: #334155; }
+  .muted { color: var(--muted); font-size: 0.8rem; }
+  .item-sync-date { font-size: 0.72rem; color: var(--muted); margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 4px; }
+  .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .weather-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+  .temp { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+  .ski-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ski-list { max-height: 420px; overflow-y: auto; padding-right: 2px; }
+  .ski-item { border-top: 1px solid var(--border); padding: 9px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ski-item:first-child { border-top: none; padding-top: 2px; }
+  .ski-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .star-btn {
+    background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 2px 4px;
+    line-height: 1; color: #cbd5e1; flex-shrink: 0;
+  }
+  .star-btn.active { color: #f59e0b; }
+  .pollen-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 0.84rem; }
+  .pollen-row:last-child { border-bottom: none; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #e2e8f0; padding: 4px; border-radius: 12px; }
+  .tab {
+    flex: 1; text-align: center; padding: 8px; border-radius: 9px; font-weight: 700;
+    font-size: 0.86rem; cursor: pointer; color: #475569;
+  }
+  .tab.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+    background: #fff; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .flashcard {
+    background: linear-gradient(135deg, #eff6ff, #f8fafc); border: 2px solid #bfdbfe;
+    border-radius: 16px; padding: 26px 16px; text-align: center; cursor: pointer;
+    min-height: 150px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    margin: 10px 0;
+  }
+  .fc-word { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+  .fc-sub { font-size: 0.85rem; color: var(--muted); }
+  .progress-bar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width .3s; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+  .stat-num.green { color: var(--accent); }
+  .stat-num.amber { color: var(--warn); }
+  .week-chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 92px; padding: 8px 4px 0; }
+  .week-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .week-bar { width: 100%; max-width: 28px; background: var(--primary-light); border-radius: 6px 6px 2px 2px; min-height: 4px; transition: height .3s; }
+  .week-bar.filled { background: linear-gradient(180deg, #2563eb, #1d4ed8); }
+  .week-bar.today { background: linear-gradient(180deg, #10b981, #059669); }
+  .week-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+  .week-val { font-size: 0.65rem; color: var(--text); font-weight: 700; }
+  .lang-row { margin-bottom: 10px; }
+  .lang-row:last-child { margin-bottom: 0; }
+  .lang-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 99px;
+    font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s;
+    z-index: 200; max-width: 90%; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  input[type="text"], textarea, select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 0.86rem; font-family: inherit; margin-top: 4px;
+  }
+  .list-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+  .list-item:last-child { border-bottom: none; }
+  .sport-group { margin-bottom: 10px; }
+  .sport-group:last-child { margin-bottom: 0; }
+  .sport-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 700; font-size: 0.85rem; }
+  .sport-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 0.84rem; gap: 8px; }
+  .sport-row:last-child { border-bottom: none; }
+  .sport-score { font-weight: 800; color: var(--primary); white-space: nowrap; }
+  .standings-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+  .standings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .standings-table th, .standings-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: left; }
+  .standings-table th { color: var(--muted); font-weight: 700; font-size: 0.72rem; }
+  .standings-table td.num, .standings-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .standings-wrap { max-height: 290px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">☀️ Quotidien <span>GitHub v20</span></div>
+    <button class="btn btn-accent btn-sm" id="btnReadAll" onclick="readSections1And2()">🔊 Voiture (1+2)</button>
+  </div>
+  <div class="sync-meta" id="syncMeta">Dernière synchro : jamais</div>
+  <div class="toolbar">
+    <button class="btn btn-primary btn-sm" id="btnSync" onclick="syncAllData()">🔄 Synchroniser</button>
+    <button class="btn btn-dark btn-sm" onclick="exportBackup()">💾 Sauvegarder</button>
+    <button class="btn btn-dark btn-sm" onclick="document.getElementById('importFile').click()">📂 Restaurer</button>
+    <button class="btn btn-dark btn-sm hidden" id="btnStopVoice" onclick="stopSpeech()">⏹ Stop audio</button>
+    <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="card" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border:none;">
+      <div style="font-size:0.8rem;opacity:0.85;" id="todayDate"></div>
+      <div style="font-size:1.15rem;font-weight:800;margin:4px 0;">Bonjour ! Prêt pour votre briefing ?</div>
+      <div style="font-size:0.8rem;opacity:0.85;" id="homeStreak">Série actuelle : 0 jour · 0 mot maîtrisé</div>
+    </div>
+
+    <div class="home-grid">
+      <div class="nav-card" onclick="openView('r1')">
+        <div class="nav-icon">📰</div>
+        <div class="nav-title">1. Debrief du jour</div>
+        <div class="nav-desc">Météo, pollen, Magic Pass VD/VS, actu, sport, horoscope</div>
+      </div>
+      <div class="nav-card" onclick="openView('r2')">
+        <div class="nav-icon">🧠</div>
+        <div class="nav-title">2. Culture générale</div>
+        <div class="nav-desc">Citation, dicton CH/QC/FR, anecdote, histoire romande & monde</div>
+      </div>
+      <div class="nav-card" onclick="openView('r3')">
+        <div class="nav-icon">🎓</div>
+        <div class="nav-title">3. Apprentissage</div>
+        <div class="nav-desc">Allemand & Anglais · Quotidien (12 min) & Intensif (25 min)</div>
+      </div>
+      <div class="nav-card" onclick="openView('r4')">
+        <div class="nav-icon">🏆</div>
+        <div class="nav-title">4. Stats & Badges</div>
+        <div class="nav-desc">Activité 7 jours, précision, maîtrise DE/EN, culture & badges</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUBRIQUE 1 -->
+  <section id="view-r1" class="hidden">
+    <div class="back-bar">
+      <button class="btn btn-outline btn-sm" onclick="openView('home')">← Accueil</button>
+      <button class="btn btn-soft btn-sm" onclick="readSection(1)">🔊 Lire la rubrique 1</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">😂 Blague du jour</div>
+        <button class="btn btn-outline btn-sm" onclick="toggleFav('joke')">⭐</button>
+      </div>
+      <div id="r1-joke"></div>
+      <div class="item-sync-date" id="r1-joke-sync"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🌤️ Météo (Open-Meteo)</div>
+        <span class="badge" id="weatherSourceBadge">Local</span>
+      </div>
+      <div class="weather-grid" id="r1-weather"></div>
+      <div class="muted" id="r1-weather-week" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🌿 Allergies & Pollen</div>
+        <span class="badge badge-gray" id="pollenSeasonBadge">Hors saison</span>
+      </div>
+      <div id="r1-pollen"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎿 Stations Magic Pass (VD & VS)</div>
+        <button class="btn btn-outline btn-sm" onclick="openSkiEditor()">✏️ Éditer pistes</button>
+      </div>
+      <div class="ski-filters">
+        <div class="pill active" id="ski-flt-all" onclick="setSkiFilter('all')">Toutes (<span id="ski-cnt-all">0</span>)</div>
+        <div class="pill" id="ski-flt-fav" onclick="setSkiFilter('fav')">⭐ Favorites (<span id="ski-cnt-fav">0</span>)</div>
+        <div class="pill" id="ski-flt-VD" onclick="setSkiFilter('VD')">Vaud</div>
+        <div class="pill" id="ski-flt-VS" onclick="setSkiFilter('VS')">Valais</div>
+      </div>
+      <div class="ski-list" id="r1-ski"></div>
+      <div id="skiEditor" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="muted" style="margin-bottom:6px;">Édition rapide des remontées/pistes pour les stations affichées (sauvegardé hors ligne) :</div>
+        <div id="skiEditorFields" style="max-height:260px;overflow-y:auto;"></div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveSkiEdits()">Enregistrer</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🗞️ Actualité (Suisse & Monde)</div>
+        <span class="badge badge-gray" id="newsSyncBadge">Données embarquées</span>
+      </div>
+      <div class="muted" id="newsSourceMeta" style="margin-bottom:6px;font-size:0.75rem;">Source : mode hors ligne (touchez « Synchroniser » pour charger RTS Info en direct).</div>
+      <div class="ski-filters" style="margin-bottom:6px;">
+        <div class="pill active" id="news-flt-all" onclick="setNewsFilter('all')">Tout</div>
+        <div class="pill" id="news-flt-ch" onclick="setNewsFilter('ch')">🇨🇭 Suisse & Romandie</div>
+        <div class="pill" id="news-flt-world" onclick="setNewsFilter('world')">🌐 Monde</div>
+        <div class="pill" id="news-flt-sport" onclick="setNewsFilter('sport')">🏅 Actu Sport</div>
+      </div>
+      <div id="r1-news"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏟️ Résultats sportifs de la veille</div>
+        <span class="badge badge-green" id="sportsSyncBadge">NL + NHL + PT + CH</span>
+      </div>
+      <div id="r1-sports"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="card-title" style="margin-bottom:4px;">📊 Classements synchronisés</div>
+        <div class="standings-tabs">
+          <div class="pill active" id="st-tab-nl" onclick="setStandingsTab('nl')">🏒 NL (CH)</div>
+          <div class="pill" id="st-tab-nhl_e" onclick="setStandingsTab('nhl_e')">🏒 NHL Est</div>
+          <div class="pill" id="st-tab-nhl_w" onclick="setStandingsTab('nhl_w')">🏒 NHL Ouest</div>
+          <div class="pill" id="st-tab-sl" onclick="setStandingsTab('sl')">⚽ Super League</div>
+          <div class="pill" id="st-tab-lp" onclick="setStandingsTab('lp')">⚽ Liga Portugal</div>
+        </div>
+        <div class="standings-wrap" id="r1-standings"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">✨ Horoscope (Cancer, Capricorne, Scorpion)</div></div>
+      <div id="r1-horoscope"></div>
+      <div class="item-sync-date" id="r1-horoscope-sync"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">🌍 Journée mondiale du jour</div></div>
+      <div id="r1-worldday"></div>
+      <div class="item-sync-date" id="r1-worldday-sync"></div>
+    </div>
+  
+    <div style="text-align:center;margin:16px 0 8px;">
+      <button class="btn btn-outline" onclick="openView('home')" style="width:100%;justify-content:center;padding:12px;">← Retour à l'accueil</button>
+    </div>
+  </section>
+
+  <!-- RUBRIQUE 2 -->
+  <section id="view-r2" class="hidden">
+    <div class="back-bar">
+      <button class="btn btn-outline btn-sm" onclick="openView('home')">← Accueil</button>
+      <button class="btn btn-soft btn-sm" onclick="readSection(2)">🔊 Lire la rubrique 2</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">💬 Citation du jour</div>
+        <button class="btn btn-outline btn-sm" onclick="toggleFav('quote')">⭐</button>
+      </div>
+      <div id="r2-quote"></div>
+      <div class="item-sync-date" id="r2-quote-sync"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🗣️ Dicton du jour</div>
+        <button class="btn btn-outline btn-sm" onclick="toggleFav('proverb')">⭐</button>
+      </div>
+      <div id="r2-proverb"></div>
+      <div class="item-sync-date" id="r2-proverb-sync"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🇨🇭 Anecdote suisse</div></div>
+      <div id="r2-anecdote"></div>
+      <div class="item-sync-date" id="r2-anecdote-sync"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🏰 Histoire de Suisse romande</div></div>
+      <div id="r2-storyCH"></div>
+      <div class="item-sync-date" id="r2-storyCH-sync"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📜 Événement marquant en Suisse</div></div>
+      <div id="r2-eventCH"></div>
+      <div class="item-sync-date" id="r2-eventCH-sync"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🌐 Histoire dans le monde</div></div>
+      <div id="r2-storyWorld"></div>
+      <div class="item-sync-date" id="r2-storyWorld-sync"></div>
+    </div>
+  
+    <div style="text-align:center;margin:16px 0 8px;">
+      <button class="btn btn-outline" onclick="openView('home')" style="width:100%;justify-content:center;padding:12px;">← Retour à l'accueil</button>
+    </div>
+  </section>
+
+  <!-- RUBRIQUE 3 -->
+  <section id="view-r3" class="hidden">
+    <div class="back-bar">
+      <button class="btn btn-outline btn-sm" onclick="openView('home')">← Accueil</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('deckImportFile').click()">📥 Importer deck JSON</button>
+      <input type="file" id="deckImportFile" accept=".json" class="hidden" onchange="importDeckJSON(event)">
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-de" onclick="setLang('de')">🇩🇪 Allemand</div>
+      <div class="tab" id="tab-en" onclick="setLang('en')">🇬🇧 Anglais</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⚙️ Mode & Niveau évolutif</div>
+        <span class="badge badge-green" id="langLevelBadge">Niveau A1</span>
+      </div>
+      <div class="pill-row">
+        <div class="pill active" id="mode-daily" onclick="setMode('daily')">⏱️ Quotidien (12 min)</div>
+        <div class="pill" id="mode-intensive" onclick="setMode('intensive')">🔥 Intensif (25 min)</div>
+      </div>
+      <div class="pill-row">
+        <div class="pill" id="lvl-A1" onclick="setLevel('A1')">A1 Bases</div>
+        <div class="pill" id="lvl-A2" onclick="setLevel('A2')">A2 Actif</div>
+        <div class="pill" id="lvl-B1" onclick="setLevel('B1')">B1 Aisance</div>
+      </div>
+      <div class="muted" id="srsSummary"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startSession()">▶️ Démarrer la séance</button>
+        <button class="btn btn-outline btn-sm" onclick="resetCurrentCardView()">🔄 Mélanger</button>
+      </div>
+    </div>
+
+    <div id="sessionArea" class="card hidden">
+      <div class="card-header">
+        <div class="card-title" id="sessionStepTitle">Étape 1</div>
+        <span class="badge" id="sessionCounter">1 / 6</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="sessionProgress" style="width:0%"></div></div>
+      <div id="sessionContent"></div>
+    </div>
+  
+    <div style="text-align:center;margin:16px 0 8px;">
+      <button class="btn btn-outline" onclick="openView('home')" style="width:100%;justify-content:center;padding:12px;">← Retour à l'accueil</button>
+    </div>
+  </section>
+
+  <!-- RUBRIQUE 4 -->
+  <section id="view-r4" class="hidden">
+    <div class="back-bar">
+      <button class="btn btn-outline btn-sm" onclick="openView('home')">← Accueil</button>
+      <span class="badge badge-amber" id="r4-xp">0 XP</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">🔥 Assiduité & Régularité</div>
+      <div class="stat-grid-3">
+        <div class="stat-box"><div class="stat-num" id="st-streak">0</div><div class="muted">Série (jours)</div></div>
+        <div class="stat-box"><div class="stat-num amber" id="st-best-streak">0</div><div class="muted">Record</div></div>
+        <div class="stat-box"><div class="stat-num green" id="st-sessions">0</div><div class="muted">Séances</div></div>
+      </div>
+      <div class="stat-grid" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-num" id="st-minutes">0</div><div class="muted">Minutes totales</div></div>
+        <div class="stat-box"><div class="stat-num green" id="st-accuracy">--%</div><div class="muted">Précision globale</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📈 Activité des 7 derniers jours</div>
+        <span class="badge badge-gray" id="r4-week-total">0 min</span>
+      </div>
+      <div class="week-chart" id="r4-week-chart"></div>
+      <div class="muted" id="r4-mode-split" style="margin-top:8px;text-align:center;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">🌍 Progression par langue</div>
+      <div class="lang-row">
+        <div class="lang-meta"><span>🇩🇪 Allemand (<span id="st-lvl-de">A1</span>)</span><span id="st-mastered-de-txt">0 / 0 maîtrisés</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="bar-de" style="width:0%"></div></div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-meta"><span>🇬🇧 Anglais (<span id="st-lvl-en">A1</span>)</span><span id="st-mastered-en-txt">0 / 0 maîtrisés</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="bar-en" style="width:0%"></div></div>
+      </div>
+      <div class="muted" id="r4-cards-breakdown" style="margin-top:6px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">🧠 Culture générale & Quotidien</div>
+      <div class="stat-grid-3">
+        <div class="stat-box"><div class="stat-num" id="st-culture-seen">0</div><div class="muted">Contenus lus</div></div>
+        <div class="stat-box"><div class="stat-num amber" id="st-favs-count">0</div><div class="muted">Favoris</div></div>
+        <div class="stat-box"><div class="stat-num" id="st-skifavs-count">0</div><div class="muted">Stations ★</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px;">🏅 Badges débloqués</div>
+      <div id="r4-badges"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px;">⭐ Favoris enregistrés</div>
+      <div id="r4-favs"></div>
+    </div>
+  
+    <div style="text-align:center;margin:16px 0 8px;">
+      <button class="btn btn-outline" onclick="openView('home')" style="width:100%;justify-content:center;padding:12px;">← Retour à l'accueil</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'quotidien_v18_state';
+
+const DEFAULT_CONTENT = {
+  jokes: [
+    { id: 'j1', text: "Un Vaudois entre dans une boulangerie : « Vous avez du pain ? » — « Non, on est en rupture. » — « Alors mettez-moi deux croissants, c'est déjà pas si mal ! »" },
+    { id: 'j2', text: "Pourquoi les plongeurs basculent-ils toujours en arrière du bateau ? Parce que s'ils basculaient en avant, ils tomberaient dans le bateau !" },
+    { id: 'j3', text: "Quel est le comble pour un horloger suisse ? Ne pas avoir le temps de manger sa fondue." },
+    { id: 'j4', text: "Deux amis discutaient : « Tu prends du café le soir ? » — « Oui, ça m'empêche de dormir au travail le lendemain ! »" },
+    { id: 'j5', text: "Un train entre en gare avec 10 minutes de retard. Le chef de gare dit : « Ne vous inquiétez pas, c'est un train suisse, il a juste décidé d'admirer le paysage ! »" },
+    { id: 'j6', text: "Que dit un escargot qui croise une limace ? « Oh, un SDF ! »" },
+    { id: 'j7', text: "Pourquoi les canards sont-ils toujours à l'heure ? Parce qu'ils sont dans l'étang." }
+  ],
+  quotes: [
+    { id: 'q1', text: "Il ne faut pas attendre que l'orage passe, il faut apprendre à danser sous la pluie.", author: "Sénèque", profile: "Philosophe romain" },
+    { id: 'q2', text: "La vie, c'est comme une bicyclette, il faut avancer pour ne pas perdre l'équilibre.", author: "Albert Einstein", profile: "Physicien" },
+    { id: 'q3', text: "Le succès, c'est tomber sept fois et se relever huit.", author: "Proverbe japonais", profile: "Sagesse populaire" },
+    { id: 'q4', text: "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.", author: "Antoine de Saint-Exupéry", profile: "Écrivain et aviateur" },
+    { id: 'q5', text: "Le plus grand voyage commence par un premier pas.", author: "Lao Tseu", profile: "Philosophe chinois" },
+    { id: 'q6', text: "La simplicité est la sophistication suprême.", author: "Léonard de Vinci", profile: "Peintre et savant" },
+    { id: 'q7', text: "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.", author: "Sénèque", profile: "Philosophe romain" }
+  ],
+  proverbs: [
+    { id: 'p1', text: "Faut pas pousser le bouchon trop loin.", country: "France" },
+    { id: 'p2', text: "Il n'y a pas le feu au lac !", country: "Suisse" },
+    { id: 'p3', text: "Avoir la langue dans sa poche.", country: "Québec" },
+    { id: 'p4', text: "C'est pas parce qu'on a rien à dire qu'il faut fermer sa gueule.", country: "Québec" },
+    { id: 'p5', text: "Qui va lentement va sûrement.", country: "Suisse" },
+    { id: 'p6', text: "Petit à petit, l'oiseau fait son nid.", country: "France" },
+    { id: 'p7', text: "À quelque chose malheur est bon.", country: "France" }
+  ],
+  anecdotesCH: [
+    { id: 'a1', text: "La Suisse compte plus de 1 500 lacs : on n'est jamais à plus de 16 km d'un point d'eau." },
+    { id: 'a2', text: "Le tunnel ferroviaire du Saint-Gothard (57 km) est le plus long tunnel ferroviaire du monde." },
+    { id: 'a3', text: "La Suisse dispose d'assez d'abris antiatomiques pour accueillir plus de 100 % de sa population." },
+    { id: 'a4', text: "La célèbre marque de couteaux Victorinox a été fondée à Ibach (Schwyz) en 1884 par Karl Elsener." },
+    { id: 'a5', text: "Les drapeaux de la Suisse et du Vatican sont les seuls drapeaux nationaux de forme carrée au monde." },
+    { id: 'a6', text: "Le réseau ferroviaire suisse est l'un des plus utilisés au monde par habitant, avec plus de 2 400 km parcourus en moyenne par an et par personne." }
+  ],
+  storiesCH: [
+    { id: 's1', text: "Au XIIIe siècle, le Château de Chillon servait de péage stratégique contrôlant la route commerciale entre le nord de l'Europe et l'Italie via le col du Grand-Saint-Bernard." },
+    { id: 's2', text: "Echallens, au cœur du Gros-de-Vaud, a conservé pendant des siècles le statut de bailliage commun entre Berne et Fribourg, partageant même l'église entre catholiques et protestants." },
+    { id: 's3', text: "En 1803, grâce à l'Acte de Médiation de Napoléon Bonaparte, le canton de Vaud devient un canton suisse indépendant à part entière." },
+    { id: 's4', text: "La cathédrale de Lausanne, consacrée en 1275 par le pape Grégoire X, est considérée comme l'un des plus beaux édifices gothiques de Suisse." },
+    { id: 's5', text: "Les vignobles en terrasses de Lavaux, façonnés dès le XIe siècle par les moines cisterciens, sont inscrits au patrimoine mondial de l'UNESCO depuis 2007." }
+  ],
+  eventsCH: [
+    { id: 'e1', text: "1848 : Adoption de la première Constitution fédérale, faisant de la Suisse un État fédéral moderne avec Berne comme ville fédérale." },
+    { id: 'e2', text: "1847 : Inauguration de la première ligne de chemin de fer suisse entre Zurich et Baden, surnommée le « Spanisch-Brötli-Bahn »." },
+    { id: 'e3', text: "1863 : Fondation du Comité international de la Croix-Rouge (CICR) à Genève par Henry Dunant." },
+    { id: 'e4', text: "1971 : Introduction du droit de vote et d'éligibilité des femmes au niveau fédéral en Suisse." },
+    { id: 'e5', text: "1912 : Ouverture du chemin de fer de la Jungfrau, permettant d'atteindre la plus haute gare d'Europe à 3 454 mètres d'altitude." }
+  ],
+  storiesWorld: [
+    { id: 'w1', text: "En 1903, les frères Wright effectuent le premier vol motorisé contrôlé à Kitty Hawk, parcourant 37 mètres en 12 secondes." },
+    { id: 'w2', text: "La bibliothèque d'Alexandrie, fondée au IIIe siècle av. J.-C., rassemblait des centaines de milliers de rouleaux de papyrus venus de tout le bassin méditerranéen." },
+    { id: 'w3', text: "En 1969, la mission Apollo 11 permet à Neil Armstrong et Buzz Aldrin de devenir les premiers humains à marcher sur la Lune." },
+    { id: 'w4', text: "La Grande Muraille de Chine, construite et reconstruite sur plusieurs siècles, s'étend sur plus de 21 000 kilomètres au total." },
+    { id: 'w5', text: "En 1450, Johannes Gutenberg perfectionne l'imprimerie à caractères mobiles en Europe, révolutionnant la diffusion du savoir." }
+  ],
+  worldDaysByDate: {
+    "12-23": "Aucune journée mondiale officielle répertoriée aujourd’hui.",
+    "12-20": "Journée internationale de la solidarité humaine (ONU).",
+    "12-24": "Veille de Noël (aucune journée internationale officielle de l’ONU).",
+    "12-25": "Noël (fête internationale).",
+    "12-26": "Journée internationale de la préparation aux épidémies (27 déc. ONU) / Lendemain de Noël.",
+    "12-27": "Journée internationale de la préparation aux épidémies (ONU).",
+    "12-31": "Saint-Sylvestre — Dernier jour de l’année.",
+    "01-01": "Jour de l’An & Journée mondiale de la paix.",
+    "01-04": "Journée mondiale du braille.",
+    "01-24": "Journée internationale de l’éducation.",
+    "02-04": "Journée mondiale contre le cancer.",
+    "02-11": "Journée internationale des femmes et des filles de science.",
+    "02-13": "Journée mondiale de la radio.",
+    "02-14": "Saint-Valentin.",
+    "02-21": "Journée internationale de la langue maternelle.",
+    "03-08": "Journée internationale des droits des femmes.",
+    "03-21": "Journée internationale des forêts & de la poésie.",
+    "03-22": "Journée mondiale de l’eau.",
+    "04-07": "Journée mondiale de la santé.",
+    "04-22": "Journée internationale de la Terre nourricière.",
+    "05-01": "Fête du Travail.",
+    "05-03": "Journée mondiale de la liberté de la presse.",
+    "05-15": "Journée internationale des familles (ONU).",
+    "06-05": "Journée mondiale de l’environnement.",
+    "06-08": "Journée mondiale de l’océan.",
+    "06-21": "Fête de la Musique & Solstice d’été.",
+    "08-01": "Fête nationale suisse ! 🇨🇭",
+    "09-21": "Journée internationale de la paix.",
+    "10-01": "Journée internationale des personnes âgées.",
+    "10-10": "Journée mondiale de la santé mentale.",
+    "10-16": "Journée mondiale de l’alimentation.",
+    "11-20": "Journée mondiale de l’enfance.",
+    "12-01": "Journée mondiale de lutte contre le sida.",
+    "12-10": "Journée internationale des droits humains."
+  },
+  horoscopePool: {
+    Cancer: [
+      "Bonne intuition aujourd’hui, privilégiez les échanges calmes et bienveillants.",
+      "Une belle surprise pourrait éclairer votre fin de journée. Restez à l’écoute.",
+      "Prenez du temps pour vous ressourcer à la maison, l’énergie revient vite.",
+      "Votre créativité est en hausse : idéal pour avancer sur un projet personnel.",
+      "Dialogue fluide avec vos proches, c’est le bon moment pour clarifier une situation.",
+      "Faites confiance à votre ressenti avant de prendre une décision importante."
+    ],
+    Capricorne: [
+      "Concentration au top pour boucler vos projets et organiser la semaine.",
+      "Votre persévérance porte ses fruits : gardez ce rythme sans vous presser.",
+      "Une discussion constructive vous apportera une nouvelle perspective utile.",
+      "Bonne journée pour faire le tri dans vos priorités et alléger votre agenda.",
+      "Énergie stable et pragmatique, idéale pour les démarches concrètes.",
+      "N’oubliez pas de vous accorder une vraie pause pour recharger les batteries."
+    ],
+    Scorpion: [
+      "Belle énergie, idéal pour une séance sportive ou d’apprentissage.",
+      "Votre détermination fait la différence aujourd’hui. Foncez avec lucidité.",
+      "Une opportunité inattendue mérite votre attention : analysez-la calmement.",
+      "Charisme et franchise au rendez-vous, vos idées passent facilement.",
+      "Écoutez votre instinct tout en gardant une marge de flexibilité.",
+      "Journée favorable pour résoudre un petit détail qui traînait depuis longtemps."
+    ]
+  }
+};
+
+const SKI_STATIONS_DEFAULT = [
+  { id: 'villars', name: 'Villars-Gryon-Les Diablerets', canton: 'VD', magic: true, lat: 46.298, lon: 7.058, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'glacier3000', name: 'Glacier 3000 (1 nov–30 avr)', canton: 'VD', magic: true, lat: 46.353, lon: 7.204, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'leysin', name: 'Leysin', canton: 'VD', magic: true, lat: 46.342, lon: 7.011, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'mosses', name: 'Les Mosses / La Lécherette', canton: 'VD', magic: true, lat: 46.398, lon: 7.101, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'rochersdenaye', name: 'Les Rochers-de-Naye', canton: 'VD', magic: true, lat: 46.432, lon: 6.976, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'stcergue', name: 'Saint-Cergue', canton: 'VD', magic: true, lat: 46.453, lon: 6.161, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'ladole', name: 'Jura-sur-Léman / La Dôle', canton: 'VD', magic: true, lat: 46.425, lon: 6.099, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'rasses', name: 'Sainte-Croix / Les Rasses', canton: 'VD', magic: true, lat: 46.835, lon: 6.535, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'valleedejoux', name: 'Vallée de Joux (L’Abbaye / L’Orient)', canton: 'VD', magic: true, lat: 46.631, lon: 6.306, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'anzere', name: 'Anzère', canton: 'VS', magic: true, lat: 46.298, lon: 7.400, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'belalp', name: 'Blatten-Belalp', canton: 'VS', magic: true, lat: 46.373, lon: 7.988, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'eischoll', name: 'Eischoll', canton: 'VS', magic: true, lat: 46.290, lon: 7.775, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'dentblanche', name: 'Espace Dent-Blanche (Arolla/Evolène)', canton: 'VS', magic: true, lat: 46.026, lon: 7.482, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'grimentz', name: 'Grimentz-Zinal', canton: 'VS', magic: true, lat: 46.179, lon: 7.575, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'gspon', name: 'Gspon', canton: 'VS', magic: true, lat: 46.224, lon: 7.893, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'jeizinen', name: 'Jeizinen', canton: 'VS', magic: true, lat: 46.322, lon: 7.721, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'lauchernalp', name: 'Lauchernalp (Lötschental)', canton: 'VS', magic: true, lat: 46.405, lon: 7.774, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'marecottes', name: 'Les Marécottes', canton: 'VS', magic: true, lat: 46.110, lon: 7.001, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'leukerbad', name: 'Leukerbad (Torrent & Gemmi)', canton: 'VS', magic: true, lat: 46.380, lon: 7.629, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'mayens', name: 'Mayens de Conthey', canton: 'VS', magic: true, lat: 46.265, lon: 7.285, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'moosalp', name: 'Moosalp', canton: 'VS', magic: true, lat: 46.251, lon: 7.834, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'nax', name: 'Nax / Mont-Noble', canton: 'VS', magic: true, lat: 46.226, lon: 7.429, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'ovronnaz', name: 'Ovronnaz', canton: 'VS', magic: true, lat: 46.205, lon: 7.167, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'rosswald', name: 'Rosswald', canton: 'VS', magic: true, lat: 46.302, lon: 8.037, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'saasalmagell', name: 'Saas-Almagell', canton: 'VS', magic: true, lat: 46.093, lon: 7.957, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'saasfee', name: 'Saas-Fee', canton: 'VS', magic: true, lat: 46.109, lon: 7.929, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'stluc', name: 'St-Luc / Chandolin', canton: 'VS', magic: true, lat: 46.221, lon: 7.603, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'unterbaech', name: 'Unterbäch', canton: 'VS', magic: true, lat: 46.278, lon: 7.785, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'vercorin', name: 'Vercorin', canton: 'VS', magic: true, lat: 46.253, lon: 7.530, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'visperterminen', name: 'Visperterminen', canton: 'VS', magic: true, lat: 46.257, lon: 7.901, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' },
+  { id: 'crans', name: 'Crans-Montana', canton: 'VS', magic: false, lat: 46.310, lon: 7.479, temp: null, lifts: 'À mettre à jour', slopes: 'À mettre à jour' }
+];
+
+const DEFAULT_DECKS = {
+  de: [
+    { id:'de1', lvl:'A1', theme:'Gare & Transports', front:'der Bahnhof (pl. die Bahnhöfe)', back:'la gare', ex:'Der Zug fährt vom Bahnhof Lausanne ab.' },
+    { id:'de2', lvl:'A1', theme:'Gare & Transports', front:'die Verspätung (-en)', back:'le retard', ex:'Der Zug hat fünf Minuten Verspätung.' },
+    { id:'de3', lvl:'A1', theme:'Quotidien', front:'die Rechnung (-en)', back:'l’addition / la facture', ex:'Die Rechnung, bitte!' },
+    { id:'de4', lvl:'A1', theme:'Météo', front:'das Wetter', back:'la météo / le temps', ex:'Das Wetter ist heute sonnig.' },
+    { id:'de5', lvl:'A1', theme:'Quotidien', front:'frühstücken', back:'prendre le petit-déjeuner', ex:'Ich frühstücke um sieben Uhr.' },
+    { id:'de6', lvl:'A2', theme:'Gare & Transports', front:'umsteigen', back:'changer (de train / correspondance)', ex:'Wir müssen in Bern umsteigen.' },
+    { id:'de7', lvl:'A2', theme:'Travail', front:'der Termin (-e)', back:'le rendez-vous', ex:'Ich habe morgen einen Termin.' },
+    { id:'de8', lvl:'A2', theme:'Nature', front:'die Wanderung (-en)', back:'la randonnée', ex:'Wir machen eine schöne Wanderung.' },
+    { id:'de9', lvl:'B1', theme:'Expression', front:'es lohnt sich', back:'cela vaut la peine', ex:'Ein Ausflug nach Zermatt lohnt sich.' },
+    { id:'de10', lvl:'B1', theme:'Travail', front:'die Erfahrung (-en)', back:'l’expérience', ex:'Ich habe viel Erfahrung in diesem Bereich.' }
+  ],
+  en: [
+    { id:'en1', lvl:'A1', theme:'Travel', front:'the platform', back:'le quai', ex:'The train leaves from platform 4.' },
+    { id:'en2', lvl:'A1', theme:'Travel', front:'delay', back:'le retard', ex:'There is a ten-minute delay.' },
+    { id:'en3', lvl:'A1', theme:'Daily', front:'the bill', back:'l’addition / la facture', ex:'Could we have the bill, please?' },
+    { id:'en4', lvl:'A1', theme:'Weather', front:'forecast', back:'la prévision météo', ex:'The weather forecast looks good.' },
+    { id:'en5', lvl:'A1', theme:'Daily', front:'to grab a coffee', back:'prendre un café rapidement', ex:'Let’s grab a coffee before work.' },
+    { id:'en6', lvl:'A2', theme:'Travel', front:'to commute', back:'faire la navette (domicile-travail)', ex:'I commute by train every day.' },
+    { id:'en7', lvl:'A2', theme:'Work', front:'an appointment', back:'un rendez-vous', ex:'I have an appointment at 9 AM.' },
+    { id:'en8', lvl:'A2', theme:'Sports', front:'to hike', back:'faire de la randonnée', ex:'We like to hike in Valais.' },
+    { id:'en9', lvl:'B1', theme:'Expression', front:'it is worth it', back:'ça vaut le coup', ex:'Waking up early for the view is worth it.' },
+    { id:'en10', lvl:'B1', theme:'Work', front:'reliable', back:'fiable', ex:'Swiss trains are very reliable.' }
+  ]
+};
+
+let state = loadState();
+let currentLang = 'de';
+let currentMode = 'daily';
+let skiFilter = 'all';
+let sessionCards = [];
+let sessionIdx = 0;
+let sessionCorrect = 0;
+let cardFlipped = false;
+
+function defaultState() {
+  return {
+    lastSync: null,
+    seen: { jokes:[], quotes:[], proverbs:[], anecdotesCH:[], storiesCH:[], eventsCH:[], storiesWorld:[] },
+    daily: {
+      joke: null, jokeDate: null, jokeSyncAt: null,
+      quote: null, quoteDate: null, quoteSyncAt: null,
+      proverb: null, proverbDate: null, proverbSyncAt: null,
+      anecdote: null, anecdoteDate: null, anecdoteSyncAt: null,
+      storyCH: null, storyCHDate: null, storyCHSyncAt: null,
+      eventCH: null, eventCHDate: null, eventCHSyncAt: null,
+      storyWorld: null, storyWorldDate: null, storyWorldSyncAt: null,
+      worldDay: null, worldDayDate: null, worldDaySyncAt: null
+    },
+    favs: [],
+    skiFavs: ['villars', 'leysin', 'grimentz'],
+    weather: {
+      source: 'Hors ligne',
+      echallens: { temp: 2, desc: 'Nuageux' },
+      lausanne: { temp: 4, desc: 'Brouillard local' },
+      suisse: { temp: 1, desc: 'Éclaircies' },
+      week: 'Semaine fraîche : min -1°C / max 6°C. Risque d’averses en plaine, neige dès 1000m.'
+    },
+    pollen: { season: false, items: [] },
+    ski: JSON.parse(JSON.stringify(SKI_STATIONS_DEFAULT)),
+    newsFilter: 'all',
+    news: {
+      source: 'embedded',
+      sourceLabel: 'Données embarquées (22.12.2026)',
+      date: '22.12.2026',
+      ch: [
+        'Vaud : refus du budget cantonal 2027 et mobilisation devant le Grand Conseil.',
+        'Vaudoise Assurances : signalement d’un vol de données au sein de l’assureur.',
+        'Politique vaudoise : le PS Vaud appelle Sébastien Pedroli à quitter ses mandats.',
+        'Justice fédérale : le MPC met en accusation trois personnes pour des explosions de distributeurs automatiques en Suisse orientale.',
+        'Suisse romande : appuyez sur « Synchroniser » pour récupérer les 5 derniers titres RTS Info en direct.'
+      ],
+      world: [
+        'ONU : Catherine Pollard recommandée par le Conseil de sécurité pour assurer l’intérim du secrétariat général.',
+        'États-Unis / Israël : première rencontre à Mar-a-Lago entre Donald Trump et le Premier ministre Gadi Eisenkot.',
+        'Économie & IA : le Congrès américain adopte des restrictions sur l’exportation de puces avancées vers la Chine.',
+        'Ukraine : nouvelles frappes signalées sur le pont de Kertch et alertes sur la défense antiaérienne.',
+        'Argentine : six membres de l’équipe médicale de Diego Maradona reconnus coupables dans le procès lié à sa mort.'
+      ],
+      sport: [
+        'Actualité sportive : appuyez sur « Synchroniser » pour récupérer les 10 derniers titres RTS Sport en direct.'
+      ]
+    },
+    sports: [
+      {
+        league: '🏒 National League (CH)',
+        date: '22.12.2026',
+        status: 'yesterday',
+        label: 'Hier',
+        matches: [
+          { match: 'EV Zug – SC Bern', score: '5–1' },
+          { match: 'EHC Kloten – ZSC Lions', score: '1–4' },
+          { match: 'HC Ajoie – SC Rapperswil-Jona Lakers', score: '5–4 a.p. (OT)' },
+          { match: 'HC Lugano – HC Ambrì-Piotta', score: '3–4 t.a.b. (SO)' }
+        ]
+      },
+      {
+        league: '⚽ Liga Portugal (J15)',
+        date: '22.12.2026',
+        status: 'yesterday',
+        label: 'Hier',
+        matches: [
+          { match: 'Sporting Braga – Académico de Viseu', score: '3–2' },
+          { match: 'Sporting Portugal – Estoril Praia', score: '3–1' }
+        ]
+      },
+      {
+        league: '🏒 NHL (heure suisse)',
+        date: '22.12.2026',
+        status: 'yesterday',
+        label: 'Hier',
+        matches: [
+          { match: 'Flyers – Blue Jackets', score: '3–4' },
+          { match: 'Panthers – Blues', score: '5–7' },
+          { match: 'Canucks – Mammoth de l’Utah', score: '5–1' },
+          { match: 'Golden Knights – Hurricanes', score: '4–1' },
+          { match: 'Flames – Stars', score: '2–5' }
+        ]
+      },
+      {
+        league: '🇨🇭 Super League (J18)',
+        date: '19–20.12.2026',
+        status: 'last',
+        label: 'Dernier résultat',
+        matches: [
+          { match: 'Lausanne-Sport – FC Saint-Gall', score: '2–2' },
+          { match: 'Grasshopper – FC Lucerne', score: '3–2' },
+          { match: 'FC Vaduz – FC Lugano', score: '2–2' },
+          { match: 'FC Thoune – FC Sion', score: '0–1' },
+          { match: 'Servette FC – Young Boys', score: '1–2' }
+        ]
+      }
+    ],
+    sportsSyncAt: null,
+    sportsSource: 'Données embarquées',
+    standings: {
+      nl: [
+        { pos:1, team:'ZSC Lions', gp:31, pts:68, diff:'+42' },
+        { pos:2, team:'EV Zug', gp:28, pts:62, diff:'+46' },
+        { pos:3, team:'SC Bern', gp:31, pts:61, diff:'+15' },
+        { pos:4, team:'HC Ambrì-Piotta', gp:32, pts:55, diff:'+9' },
+        { pos:5, team:'SCL Tigers', gp:33, pts:51, diff:'+19' },
+        { pos:6, team:'Genève-Servette HC', gp:31, pts:48, diff:'-14' },
+        { pos:7, team:'HC Lugano', gp:32, pts:45, diff:'-3' },
+        { pos:8, team:'Lausanne HC', gp:31, pts:45, diff:'-7' },
+        { pos:9, team:'HC Ajoie', gp:32, pts:44, diff:'-7' },
+        { pos:10, team:'HC Fribourg-Gottéron', gp:30, pts:43, diff:'+14' },
+        { pos:11, team:'SC Rapperswil-Jona', gp:32, pts:36, diff:'-25' },
+        { pos:12, team:'HC Davos', gp:31, pts:35, diff:'-20' },
+        { pos:13, team:'EHC Kloten', gp:32, pts:33, diff:'-37' },
+        { pos:14, team:'EHC Biel-Bienne', gp:30, pts:28, diff:'-32' }
+      ],
+      nhl_e: [
+        { pos:1, team:'Hurricanes', gp:36, pts:57, diff:'+66' },
+        { pos:2, team:'Devils', gp:37, pts:54, diff:'+47' },
+        { pos:3, team:'Senators', gp:38, pts:51, diff:'+18' },
+        { pos:4, team:'Panthers', gp:37, pts:47, diff:'+15' },
+        { pos:5, team:'Lightning', gp:36, pts:44, diff:'+5' },
+        { pos:6, team:'Canadiens', gp:37, pts:43, diff:'-3' },
+        { pos:7, team:'Sabres', gp:36, pts:41, diff:'-1' },
+        { pos:8, team:'Islanders', gp:36, pts:41, diff:'+1' }
+      ],
+      nhl_w: [
+        { pos:1, team:'Oilers', gp:39, pts:58, diff:'+36' },
+        { pos:2, team:'Wild', gp:38, pts:55, diff:'+34' },
+        { pos:3, team:'Avalanche', gp:36, pts:49, diff:'+37' },
+        { pos:4, team:'Golden Knights', gp:37, pts:49, diff:'+17' },
+        { pos:5, team:'Predators', gp:36, pts:45, diff:'+10' },
+        { pos:6, team:'Mammoth', gp:39, pts:45, diff:'-6' },
+        { pos:7, team:'Stars', gp:35, pts:44, diff:'+13' },
+        { pos:8, team:'Blues', gp:38, pts:44, diff:'+4' }
+      ],
+      sl: [
+        { pos:1, team:'Young Boys', gp:18, pts:43, diff:'+24' },
+        { pos:2, team:'FC Lugano', gp:18, pts:43, diff:'+23' },
+        { pos:3, team:'FC Sion', gp:18, pts:36, diff:'+14' },
+        { pos:4, team:'FC St. Gallen', gp:18, pts:27, diff:'+1' },
+        { pos:5, team:'FC Zurich', gp:17, pts:25, diff:'-1' },
+        { pos:6, team:'FC Luzern', gp:18, pts:21, diff:'-4' },
+        { pos:7, team:'Servette FC', gp:18, pts:19, diff:'-4' },
+        { pos:8, team:'FC Thun', gp:18, pts:18, diff:'-11' },
+        { pos:9, team:'Grasshoppers', gp:18, pts:18, diff:'-14' },
+        { pos:10, team:'FC Vaduz', gp:18, pts:16, diff:'-5' },
+        { pos:11, team:'FC Basel 1893', gp:17, pts:16, diff:'-8' },
+        { pos:12, team:'FC Lausanne-Sport', gp:18, pts:11, diff:'-15' }
+      ],
+      lp: [
+        { pos:1, team:'FC Porto', gp:15, pts:43, diff:'+26' },
+        { pos:2, team:'Benfica', gp:15, pts:40, diff:'+32' },
+        { pos:3, team:'Sporting CP', gp:14, pts:30, diff:'+16' },
+        { pos:4, team:'Santa Clara', gp:15, pts:26, diff:'+8' },
+        { pos:5, team:'Gil Vicente', gp:15, pts:24, diff:'+1' },
+        { pos:6, team:'Arouca', gp:15, pts:23, diff:'+4' },
+        { pos:7, team:'Braga', gp:14, pts:21, diff:'+2' },
+        { pos:8, team:'Académico Viseu', gp:14, pts:21, diff:'-1' }
+      ]
+    },
+    horoscope: {
+      Cancer: 'Bonne intuition aujourd’hui, privilégiez les échanges calmes.',
+      Capricorne: 'Concentration au top pour boucler vos projets avant la fin de l’année.',
+      Scorpion: 'Belle énergie, idéal pour une séance sportive ou d’apprentissage.'
+    },
+    horoscopeSyncAt: null,
+    langLevel: { de: 'A1', en: 'A1' },
+    decks: JSON.parse(JSON.stringify(DEFAULT_DECKS)),
+    srs: {},
+    stats: {
+      streak: 0,
+      bestStreak: 0,
+      lastStudyDate: null,
+      minutes: 0,
+      xp: 0,
+      sessions: 0,
+      dailySessions: 0,
+      intensiveSessions: 0,
+      history: {}
+    }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('quotidien_v17_state');
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    return Object.assign(base, parsed, {
+      daily: Object.assign(base.daily, parsed.daily || {}),
+      seen: Object.assign(base.seen, parsed.seen || {}),
+      skiFavs: Array.isArray(parsed.skiFavs) ? parsed.skiFavs : base.skiFavs,
+      stats: Object.assign(base.stats, parsed.stats || {})
+    });
+  } catch (e) { return defaultState(); }
+}
+
+function localDateKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function formatSyncTimestamp(iso) {
+  if (!iso) return 'Jamais synchronisé';
+  return 'Dernière synchro : ' + new Date(iso).toLocaleString('fr-CH', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// Sélection unique sans répétition et mémorisation dans state.daily
+function pickUnique(list, bucket) {
+  if (!Array.isArray(state.seen[bucket])) state.seen[bucket] = [];
+  const seen = state.seen[bucket];
+  let avail = list.filter(item => !seen.includes(item.id));
+  if (avail.length === 0) {
+    state.seen[bucket] = [];
+    avail = list;
+  }
+  const chosen = avail[Math.floor(Math.random() * avail.length)];
+  if (!state.seen[bucket].includes(chosen.id)) state.seen[bucket].push(chosen.id);
+  return chosen;
+}
+
+function getWorldDayForToday() {
+  const now = new Date();
+  const key = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const map = DEFAULT_CONTENT.worldDaysByDate || {};
+  return map[key] || 'Aucune journée mondiale officielle répertoriée aujourd’hui.';
+}
+
+// Vérifie et initialise les éléments quotidiens (1x par jour, jamais de répétition)
+function ensureDailyItems(forceIfNewDay = false) {
+  const today = localDateKey();
+  const nowIso = new Date().toISOString();
+  const configs = [
+    { key: 'joke', list: DEFAULT_CONTENT.jokes, bucket: 'jokes' },
+    { key: 'quote', list: DEFAULT_CONTENT.quotes, bucket: 'quotes' },
+    { key: 'proverb', list: DEFAULT_CONTENT.proverbs, bucket: 'proverbs' },
+    { key: 'anecdote', list: DEFAULT_CONTENT.anecdotesCH, bucket: 'anecdotesCH' },
+    { key: 'storyCH', list: DEFAULT_CONTENT.storiesCH, bucket: 'storiesCH' },
+    { key: 'eventCH', list: DEFAULT_CONTENT.eventsCH, bucket: 'eventsCH' },
+    { key: 'storyWorld', list: DEFAULT_CONTENT.storiesWorld, bucket: 'storiesWorld' }
+  ];
+
+  let updatedCount = 0;
+  configs.forEach(({ key, list, bucket }) => {
+    const alreadyToday = state.daily[key] && state.daily[key + 'Date'] === today;
+    if (!state.daily[key] || (forceIfNewDay && !alreadyToday)) {
+      state.daily[key] = pickUnique(list, bucket);
+      state.daily[key + 'Date'] = today;
+      state.daily[key + 'SyncAt'] = nowIso;
+      updatedCount++;
+    }
+  });
+
+  if (!state.daily.worldDay || (forceIfNewDay && state.daily.worldDayDate !== today)) {
+    state.daily.worldDay = getWorldDayForToday();
+    state.daily.worldDayDate = today;
+    state.daily.worldDaySyncAt = nowIso;
+    updatedCount++;
+  }
+
+  saveState();
+  return updatedCount;
+}
+
+function getCurrentDailyItem(key) {
+  return state.daily[key] || { text: 'Appuyez sur « Synchroniser » pour charger le contenu du jour.', author: '', profile: '', country: '' };
+}
+
+function openView(id) {
+  ['home','r1','r2','r3','r4'].forEach(v => document.getElementById('view-'+v).classList.add('hidden'));
+  document.getElementById('view-'+id).classList.remove('hidden');
+  if (id === 'r1') renderR1();
+  if (id === 'r2') renderR2();
+  if (id === 'r3') renderR3Header();
+  if (id === 'r4') renderR4();
+  window.scrollTo(0, 0);
+}
+
+function renderHome() {
+  const d = new Date();
+  document.getElementById('todayDate').textContent = d.toLocaleDateString('fr-CH', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const mastered = Object.values(state.srs).filter(x => x.box >= 2).length;
+  document.getElementById('homeStreak').textContent = `Série actuelle : ${state.stats.streak} jour(s) · ${mastered} mot(s) maîtrisé(s)`;
+  document.getElementById('syncMeta').textContent = state.lastSync
+    ? `Dernière synchro : ${new Date(state.lastSync).toLocaleString('fr-CH')}`
+    : 'Dernière synchro : jamais (mode démo hors ligne)';
+}
+
+function setSkiFilter(f) {
+  skiFilter = f;
+  ['all','fav','VD','VS'].forEach(k => document.getElementById('ski-flt-'+k).classList.toggle('active', k === f));
+  renderSkiList();
+  if (!document.getElementById('skiEditor').classList.contains('hidden')) {
+    buildSkiEditorFields();
+  }
+}
+
+function toggleSkiFav(id) {
+  const idx = state.skiFavs.indexOf(id);
+  if (idx >= 0) state.skiFavs.splice(idx, 1);
+  else state.skiFavs.push(id);
+  saveState();
+  renderSkiList();
+  toast(idx >= 0 ? 'Station retirée des favorites.' : 'Station ajoutée aux favorites ⭐');
+}
+
+function getFilteredSki() {
+  let list = [...state.ski];
+  if (skiFilter === 'fav') list = list.filter(s => state.skiFavs.includes(s.id));
+  else if (skiFilter === 'VD' || skiFilter === 'VS') list = list.filter(s => s.canton === skiFilter);
+  list.sort((a, b) => {
+    const fa = state.skiFavs.includes(a.id) ? 0 : 1;
+    const fb = state.skiFavs.includes(b.id) ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    return a.name.localeCompare(b.name, 'fr');
+  });
+  return list;
+}
+
+function renderSkiList() {
+  document.getElementById('ski-cnt-all').textContent = state.ski.length;
+  document.getElementById('ski-cnt-fav').textContent = state.ski.filter(s => state.skiFavs.includes(s.id)).length;
+  const list = getFilteredSki();
+  const container = document.getElementById('r1-ski');
+  if (list.length === 0) {
+    container.innerHTML = '<div class="muted">Aucune station dans ce filtre. Touchez l’étoile ☆ d’une station pour la mettre en favorite.</div>';
+    return;
+  }
+  container.innerHTML = list.map(s => {
+    const isFav = state.skiFavs.includes(s.id);
+    const mpBadge = s.magic ? '<span class="badge badge-green">Magic</span>' : '<span class="badge badge-gray">Hors MP</span>';
+    return `
+      <div class="ski-item">
+        <div class="ski-left">
+          <button class="star-btn ${isFav ? 'active' : ''}" onclick="toggleSkiFav('${s.id}')" title="Favorite">${isFav ? '★' : '☆'}</button>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:0.88rem;line-height:1.2;">${s.name} <span class="badge badge-gray">${s.canton}</span> ${mpBadge}</div>
+            <div class="muted">Remontées : ${s.lifts} · Pistes : ${s.slopes}</div>
+          </div>
+        </div>
+        <div style="font-weight:800;color:var(--primary);white-space:nowrap;font-size:0.95rem;">${s.temp !== null ? s.temp + '°C' : '--°C'}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderR1() {
+  const joke = getCurrentDailyItem('joke');
+  document.getElementById('r1-joke').textContent = joke.text;
+  document.getElementById('r1-joke-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.jokeSyncAt);
+
+  document.getElementById('weatherSourceBadge').textContent = state.weather.source;
+  document.getElementById('r1-weather').innerHTML = `
+    <div class="weather-box"><div class="muted">Echallens</div><div class="temp">${state.weather.echallens.temp}°C</div><div class="muted">${state.weather.echallens.desc}</div></div>
+    <div class="weather-box"><div class="muted">Lausanne</div><div class="temp">${state.weather.lausanne.temp}°C</div><div class="muted">${state.weather.lausanne.desc}</div></div>
+    <div class="weather-box"><div class="muted">Suisse</div><div class="temp">${state.weather.suisse.temp}°C</div><div class="muted">${state.weather.suisse.desc}</div></div>
+  `;
+  document.getElementById('r1-weather-week').textContent = state.weather.week;
+
+  const pBadge = document.getElementById('pollenSeasonBadge');
+  const pDiv = document.getElementById('r1-pollen');
+  if (!state.pollen.season || state.pollen.items.length === 0) {
+    pBadge.textContent = 'Hors saison';
+    pBadge.className = 'badge badge-gray';
+    pDiv.innerHTML = '<div class="muted">Aucun pollen significatif détecté (hiver / hors saison pollinique). Les niveaux s’afficheront automatiquement dès la synchro de printemps.</div>';
+  } else {
+    pBadge.textContent = 'Actif';
+    pBadge.className = 'badge badge-amber';
+    pDiv.innerHTML = state.pollen.items.map(p => `<div class="pollen-row"><span>${p.name}</span><strong>${p.val} grains/m³</strong></div>`).join('');
+  }
+
+  renderSkiList();
+  renderNews();
+
+  const sportsBadge = document.getElementById('sportsSyncBadge');
+  if (sportsBadge) {
+    if (state.sportsNotice && state.sportsNotice.level === 'warn') {
+      sportsBadge.className = 'badge badge-amber';
+      sportsBadge.textContent = state.sportsSyncAt ? `Partiel ${new Date(state.sportsSyncAt).toLocaleTimeString('fr-CH', {hour:'2-digit', minute:'2-digit'})}` : 'Hors ligne / Bloqué';
+    } else {
+      sportsBadge.className = 'badge badge-green';
+      sportsBadge.textContent = state.sportsSyncAt ? `Synchro ${new Date(state.sportsSyncAt).toLocaleTimeString('fr-CH', {hour:'2-digit', minute:'2-digit'})}` : 'NL + NHL + PT + CH';
+    }
+  }
+  const sportsEl = document.getElementById('r1-sports');
+  let noticeHtml = '';
+  if (state.sportsNotice && state.sportsNotice.text) {
+    const bg = state.sportsNotice.level === 'warn' ? '#fef3c7' : '#eff6ff';
+    const col = state.sportsNotice.level === 'warn' ? '#92400e' : '#1e40af';
+    const bd = state.sportsNotice.level === 'warn' ? '#fcd34d' : '#bfdbfe';
+    noticeHtml = `<div style="background:${bg};color:${col};border:1px solid ${bd};border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:10px;line-height:1.35;">${state.sportsNotice.text}</div>`;
+  }
+  if (Array.isArray(state.sports) && state.sports.length && typeof state.sports[0] === 'object') {
+    sportsEl.innerHTML = noticeHtml + state.sports.map(g => {
+      const badgeCls = g.status === 'yesterday' ? 'badge badge-green' : (g.status === 'offline' ? 'badge badge-amber' : 'badge badge-gray');
+      const rows = (g.matches && g.matches.length)
+        ? g.matches.map(m => `<div class="sport-row"><span>${m.match}</span><span class="sport-score">${m.score}</span></div>`).join('')
+        : `<div class="muted">${g.emptyText || 'Aucun match programmé hier (' + g.date + ').'}</div>`;
+      return `<div class="sport-group"><div class="sport-group-head"><span>${g.league}</span><span class="${badgeCls}">${g.label} (${g.date})</span></div>${rows}</div>`;
+    }).join('');
+  } else {
+    sportsEl.innerHTML = noticeHtml + (state.sports || []).map(n => `<div class="list-item">${n}</div>`).join('');
+  }
+  renderStandings();
+
+  document.getElementById('r1-horoscope').innerHTML = Object.entries(state.horoscope)
+    .map(([k,v]) => `<div class="list-item"><strong>${k} :</strong> ${v}</div>`).join('');
+  document.getElementById('r1-horoscope-sync').textContent = '🕒 ' + formatSyncTimestamp(state.horoscopeSyncAt);
+
+  document.getElementById('r1-worldday').textContent = state.daily.worldDay || getWorldDayForToday();
+  document.getElementById('r1-worldday-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.worldDaySyncAt);
+}
+
+function buildSkiEditorFields() {
+  const list = getFilteredSki();
+  document.getElementById('skiEditorFields').innerHTML = list.map(s => `
+    <div style="margin-bottom:8px;">
+      <div style="font-weight:600;font-size:0.8rem;">${s.name}</div>
+      <div style="display:flex;gap:6px;">
+        <input type="text" data-ski-id="${s.id}" data-field="lifts" value="${s.lifts}" placeholder="Remontées (ex: 18/22)">
+        <input type="text" data-ski-id="${s.id}" data-field="slopes" value="${s.slopes}" placeholder="Pistes (ex: 45 km)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function openSkiEditor() {
+  const ed = document.getElementById('skiEditor');
+  ed.classList.toggle('hidden');
+  if (!ed.classList.contains('hidden')) buildSkiEditorFields();
+}
+
+function saveSkiEdits() {
+  document.querySelectorAll('#skiEditorFields input[data-ski-id]').forEach(inp => {
+    const s = state.ski.find(x => x.id === inp.dataset.skiId);
+    if (s) s[inp.dataset.field] = inp.value.trim() || 'À mettre à jour';
+  });
+  saveState();
+  document.getElementById('skiEditor').classList.add('hidden');
+  renderSkiList();
+  toast('Statut des stations sauvegardé !');
+}
+
+function renderR2() {
+  const q = getCurrentDailyItem('quote');
+  document.getElementById('r2-quote').innerHTML = `<em>« ${q.text} »</em><div class="muted" style="margin-top:6px;">— <strong>${q.author}</strong> (${q.profile})</div>`;
+  document.getElementById('r2-quote-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.quoteSyncAt);
+
+  const p = getCurrentDailyItem('proverb');
+  document.getElementById('r2-proverb').innerHTML = `<strong>« ${p.text} »</strong><div style="margin-top:6px;"><span class="badge">Origine : ${p.country}</span></div>`;
+  document.getElementById('r2-proverb-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.proverbSyncAt);
+
+  document.getElementById('r2-anecdote').textContent = getCurrentDailyItem('anecdote').text;
+  document.getElementById('r2-anecdote-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.anecdoteSyncAt);
+
+  document.getElementById('r2-storyCH').textContent = getCurrentDailyItem('storyCH').text;
+  document.getElementById('r2-storyCH-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.storyCHSyncAt);
+
+  document.getElementById('r2-eventCH').textContent = getCurrentDailyItem('eventCH').text;
+  document.getElementById('r2-eventCH-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.eventCHSyncAt);
+
+  document.getElementById('r2-storyWorld').textContent = getCurrentDailyItem('storyWorld').text;
+  document.getElementById('r2-storyWorld-sync').textContent = '🕒 ' + formatSyncTimestamp(state.daily.storyWorldSyncAt);
+}
+
+function toggleFav(type) {
+  const item = getCurrentDailyItem(type);
+  if (!item || !item.text) return;
+  const label = type === 'joke' ? `Blague : ${item.text}` :
+                type === 'quote' ? `Citation : « ${item.text} » — ${item.author}` :
+                `Dicton (${item.country}) : ${item.text}`;
+  if (!state.favs.includes(label)) {
+    state.favs.push(label);
+    saveState();
+    toast('Ajouté aux favoris !');
+  } else {
+    toast('Déjà dans vos favoris.');
+  }
+}
+
+// Récupération en direct des résultats & classements NHL + Super League + Liga Portugal (APIs publiques compatibles navigateur)
+async function syncSportsLive() {
+  let updatedSports = false;
+  let blockedOrFailed = 0;
+  let liveOkCount = 0;
+  const todayIso = new Date().toISOString();
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const ymd = `${yesterday.getFullYear()}${String(yesterday.getMonth()+1).padStart(2,'0')}${String(yesterday.getDate()).padStart(2,'0')}`;
+  const yLabel = yesterday.toLocaleDateString('fr-CH', { day:'2-digit', month:'2-digit', year:'numeric' });
+  const isLocalFile = ['content:', 'file:'].includes(location.protocol);
+
+  // 1) ESPN Scoreboard (NHL, Super League CH, Liga Portugal)
+  const leagues = [
+    { key: 'nhl', title: '🏒 NHL (heure suisse)', url: `https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd}` },
+    { key: 'sl', title: '🇨🇭 Super League (CH)', url: `https://site.api.espn.com/apis/site/v2/sports/soccer/sui.1/scoreboard?dates=${ymd}` },
+    { key: 'lp', title: '⚽ Liga Portugal', url: `https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=${ymd}` }
+  ];
+
+  const fetchedGroups = [];
+  for (const lg of leagues) {
+    try {
+      const res = await fetch(lg.url);
+      if (!res.ok) {
+        blockedOrFailed++;
+        continue;
+      }
+      const data = await res.json();
+      const events = data.events || [];
+      liveOkCount++;
+      updatedSports = true;
+      if (events.length) {
+        const matches = events.slice(0, 8).map(ev => {
+          const comp = (ev.competitions && ev.competitions[0]) || {};
+          const teams = comp.competitors || [];
+          const home = teams.find(t => t.homeAway === 'home') || teams[0];
+          const away = teams.find(t => t.homeAway === 'away') || teams[1];
+          const hName = home?.team?.shortDisplayName || home?.team?.name || '?';
+          const aName = away?.team?.shortDisplayName || away?.team?.name || '?';
+          const hScore = home?.score ?? '-';
+          const aScore = away?.score ?? '-';
+          return { match: `${hName} – ${aName}`, score: `${hScore}–${aScore}` };
+        });
+        fetchedGroups.push({ league: lg.title, date: yLabel, status: 'yesterday', label: 'Hier', matches });
+      } else {
+        // On affiche explicitement la vraie date d'hier même sans match, au lieu de laisser de vieux scores
+        fetchedGroups.push({
+          league: lg.title,
+          date: yLabel,
+          status: 'none',
+          label: 'Hier',
+          matches: [],
+          emptyText: `Aucun match programmé hier (${yLabel}).`
+        });
+      }
+    } catch (_) {
+      blockedOrFailed++;
+    }
+  }
+
+  // 2) Classements en direct (ESPN Standings)
+  const standingsMap = [
+    { key: 'sl', url: 'https://site.api.espn.com/apis/v2/sports/soccer/sui.1/standings' },
+    { key: 'lp', url: 'https://site.api.espn.com/apis/v2/sports/soccer/por.1/standings' }
+  ];
+  for (const st of standingsMap) {
+    try {
+      const res = await fetch(st.url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const entries = data?.children?.[0]?.standings?.entries || [];
+      if (entries.length) {
+        state.standings[st.key] = entries.map((e, idx) => {
+          const getStat = (name) => e.stats?.find(x => x.name === name)?.value;
+          const diffVal = getStat('pointDifferential');
+          return {
+            pos: idx + 1,
+            team: e.team?.shortDisplayName || e.team?.displayName || '?',
+            gp: getStat('gamesPlayed') ?? 0,
+            pts: getStat('points') ?? 0,
+            diff: diffVal !== undefined ? (diffVal > 0 ? `+${diffVal}` : `${diffVal}`) : '0'
+          };
+        });
+        updatedSports = true;
+      }
+    } catch (_) {}
+  }
+
+  if (fetchedGroups.length) {
+    // Fusion : on remplace les ligues récupérées, on garde les autres (ex: National League CH) marquées hors ligne
+    const updatedNames = new Set(fetchedGroups.map(g => g.league));
+    const kept = (Array.isArray(state.sports) ? state.sports : [])
+      .filter(g => !updatedNames.has(g.league))
+      .map(g => g.league.includes('National League') ? { ...g, status: 'offline', label: 'Hors ligne' } : g);
+    state.sports = [...fetchedGroups, ...kept];
+  } else {
+    // Si aucune API n'a pu être jointe, on marque explicitement les ligues comme hors ligne
+    state.sports = (Array.isArray(state.sports) ? state.sports : []).map(g => ({
+      ...g,
+      status: 'offline',
+      label: 'Hors ligne'
+    }));
+  }
+
+  // Fallback / complément local sports.json si présent
+  let localJsonOk = false;
+  try {
+    const resSp = await fetch('./sports.json', { cache: 'no-store' });
+    if (resSp.ok) {
+      const spData = await resSp.json();
+      if (Array.isArray(spData) && spData.length) { state.sports = spData; updatedSports = true; localJsonOk = true; }
+      else if (spData && typeof spData === 'object') {
+        if (Array.isArray(spData.sports)) { state.sports = spData.sports; updatedSports = true; localJsonOk = true; }
+        if (spData.standings) { state.standings = Object.assign(state.standings || {}, spData.standings); updatedSports = true; localJsonOk = true; }
+      }
+    }
+  } catch (_) {}
+
+  if (localJsonOk) {
+    state.sportsNotice = { level: 'info', text: '✅ Données chargées depuis <b>sports.json</b> local.' };
+  } else if (liveOkCount === 0 && blockedOrFailed > 0) {
+    state.sportsNotice = {
+      level: 'warn',
+      text: isLocalFile
+        ? `⚠️ Synchronisation bloquée par Chrome (mode fichier local <code>${location.protocol}</code>). Les scores affichés sont les données embarquées.`
+        : `⚠️ Impossible de joindre ESPN (hors ligne ou bloqué). Les scores affichés ne sont pas actualisés pour le ${yLabel}.`
+    };
+  } else if (blockedOrFailed > 0) {
+    state.sportsNotice = {
+      level: 'warn',
+      text: `ℹ️ Synchro partielle au ${yLabel} (${blockedOrFailed} source(s) indisponible(s)). La National League (CH) reste en mode hors ligne.`
+    };
+  } else {
+    state.sportsNotice = {
+      level: 'info',
+      text: `ℹ️ Ligues ESPN vérifiées pour le ${yLabel}. La National League (CH) n'a pas d'API publique ouverte et reste en mode hors ligne (ou via <code>sports.json</code>).`
+    };
+  }
+
+  if (updatedSports) {
+    state.sportsSyncAt = todayIso;
+    state.sportsSource = localJsonOk ? 'sports.json local' : 'Live (ESPN)';
+  }
+  return updatedSports;
+}
+
+async function syncAllData() {
+  const btn = document.getElementById('btnSync');
+  if (btn) btn.textContent = '⏳ Synchro...';
+  toast('Synchronisation en cours...');
+
+  const nowIso = new Date().toISOString();
+
+  // 1) Éléments quotidiens (blague, citation, dicton, anecdote, histoires, événement CH, journée mondiale) : 1x par jour sans répétition
+  const dailyUpdated = ensureDailyItems(true);
+
+  // 2) Horoscope : mis à jour à chaque synchro (rotation sans doublon immédiat)
+  Object.keys(DEFAULT_CONTENT.horoscopePool).forEach(sign => {
+    const pool = DEFAULT_CONTENT.horoscopePool[sign];
+    const current = state.horoscope[sign];
+    const others = pool.filter(txt => txt !== current);
+    state.horoscope[sign] = others[Math.floor(Math.random() * others.length)] || pool[0];
+  });
+  state.horoscopeSyncAt = nowIso;
+
+  // 3) Journée mondiale : toujours recalculée sur la date du jour à chaque synchro
+  state.daily.worldDay = getWorldDayForToday();
+  state.daily.worldDayDate = localDateKey();
+  state.daily.worldDaySyncAt = nowIso;
+
+  // 3b) Priorité au fichier data.json généré automatiquement par GitHub Actions
+  try {
+    const resGh = await fetch('./data.json?ts=' + Date.now(), { cache: 'no-store' });
+    if (resGh.ok) {
+      const gh = await resGh.json();
+      if (gh && gh.generatedAt) {
+        if (gh.weather) state.weather = gh.weather;
+        if (gh.pollen) state.pollen = gh.pollen;
+        if (gh.skiTemps && typeof gh.skiTemps === 'object') {
+          state.ski.forEach(s => {
+            if (gh.skiTemps[s.id] !== undefined) s.temp = gh.skiTemps[s.id];
+          });
+        }
+        if (gh.news) state.news = gh.news;
+        if (Array.isArray(gh.sports) && gh.sports.length) state.sports = gh.sports;
+        if (gh.standings && typeof gh.standings === 'object') {
+          state.standings = Object.assign(state.standings || {}, gh.standings);
+        }
+        state.sportsSyncAt = gh.generatedAt;
+        state.sportsSource = 'GitHub Actions (data.json)';
+        state.sportsNotice = {
+          level: 'info',
+          text: `✅ Données vérifiées via <b>data.json</b> (mis à jour le ${gh.generatedLabel || gh.generatedAt}).`
+        };
+        state.lastSync = gh.generatedAt;
+        saveState();
+        renderHome();
+        if (!document.getElementById('view-r1').classList.contains('hidden')) renderR1();
+        if (!document.getElementById('view-r2').classList.contains('hidden')) renderR2();
+        toast('Synchronisé depuis data.json (' + (gh.generatedLabel || 'à jour') + ') !');
+        if (btn) btn.textContent = '🔄 Synchroniser';
+        return;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    // 4) Météo Open-Meteo (à chaque synchro)
+    const urlW = 'https://api.open-meteo.com/v1/forecast?latitude=46.64,46.52,46.95&longitude=6.63,6.63,7.45&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FZurich&_ts=' + Date.now();
+    const resW = await fetch(urlW, { cache: 'no-store' });
+    if (resW.ok) {
+      const data = await resW.json();
+      const mapCode = (c) => c <= 1 ? 'Dégagé' : c <= 3 ? 'Nuageux' : c >= 71 ? 'Neige' : 'Pluie/Averses';
+      if (Array.isArray(data) && data.length >= 3) {
+        state.weather.echallens = { temp: Math.round(data[0].current.temperature_2m), desc: mapCode(data[0].current.weather_code) };
+        state.weather.lausanne = { temp: Math.round(data[1].current.temperature_2m), desc: mapCode(data[1].current.weather_code) };
+        state.weather.suisse = { temp: Math.round(data[2].current.temperature_2m), desc: mapCode(data[2].current.weather_code) };
+        const tMin = Math.round(Math.min(...data[0].daily.temperature_2m_min));
+        const tMax = Math.round(Math.max(...data[0].daily.temperature_2m_max));
+        state.weather.week = `Prévision 7 jours (Echallens) : min ${tMin}°C / max ${tMax}°C (Open-Meteo).`;
+        state.weather.source = 'Open-Meteo live';
+      }
+    }
+
+    // 5) Pollen Open-Meteo (à chaque synchro)
+    const urlP = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=46.64&longitude=6.63&current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen&_ts=' + Date.now();
+    const resP = await fetch(urlP, { cache: 'no-store' });
+    if (resP.ok) {
+      const pData = await resP.json();
+      const cur = pData.current || {};
+      const list = [
+        { name: 'Aulne', val: cur.alder_pollen || 0 },
+        { name: 'Bouleau', val: cur.birch_pollen || 0 },
+        { name: 'Graminées', val: cur.grass_pollen || 0 },
+        { name: 'Armoise', val: cur.mugwort_pollen || 0 },
+        { name: 'Ambroisie', val: cur.ragweed_pollen || 0 }
+      ].filter(x => x.val > 0);
+      state.pollen = { season: list.length > 0, items: list };
+    }
+
+    // 6) Températures stations Magic Pass (à chaque synchro)
+    const lats = state.ski.map(s => s.lat).join(',');
+    const lons = state.ski.map(s => s.lon).join(',');
+    const resS = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m&timezone=Europe%2FZurich&_ts=${Date.now()}`, { cache: 'no-store' });
+    if (resS.ok) {
+      const sData = await resS.json();
+      const items = Array.isArray(sData) ? sData : [sData];
+      items.forEach((d, idx) => {
+        if (!d || !d.current) return;
+        const match = (typeof d.latitude === 'number' && typeof d.longitude === 'number')
+          ? state.ski.find(s => Math.abs(s.lat - d.latitude) < 0.05 && Math.abs(s.lon - d.longitude) < 0.05)
+          : state.ski[idx];
+        const target = match || state.ski[idx];
+        if (target) target.temp = Math.round(d.current.temperature_2m);
+      });
+    }
+
+    // 7) Actualités RTS Info (Suisse & Romandie, Monde, Actu Sport) via flux RSS (cache-busting)
+    let newsSynced = false;
+    try {
+      const rtsChUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.rts.ch/info/suisse/?format=rss/news') + '&_ts=' + Date.now();
+      const rtsWorldUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.rts.ch/info/monde/?format=rss/news') + '&_ts=' + Date.now();
+      const rtsSportUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.rts.ch/sport/?format=rss/news') + '&_ts=' + Date.now();
+      const [resCh, resW, resSpRss] = await Promise.all([
+        fetch(rtsChUrl, { cache: 'no-store' }),
+        fetch(rtsWorldUrl, { cache: 'no-store' }),
+        fetch(rtsSportUrl, { cache: 'no-store' })
+      ]);
+      if (resCh.ok && resW.ok) {
+        const dCh = await resCh.json();
+        const dW = await resW.json();
+        const dSp = resSpRss.ok ? await resSpRss.json() : { items: [] };
+        const mapItem = (it) => {
+          const title = (it.title || '').trim();
+          const link = it.link || '';
+          const pub = it.pubDate ? it.pubDate.slice(5, 16) : '';
+          return link
+            ? `<a href="${link}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><strong>${title}</strong></a>${pub ? ` <span class="muted">(${pub})</span>` : ''}`
+            : title;
+        };
+        const chItems = (dCh.items || []).slice(0, 5).map(mapItem).filter(Boolean);
+        const wItems = (dW.items || []).slice(0, 5).map(mapItem).filter(Boolean);
+        const spItems = (dSp.items || []).slice(0, 10).map(mapItem).filter(Boolean);
+        if (chItems.length || wItems.length || spItems.length) {
+          const nowStr = new Date().toLocaleString('fr-CH', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+          state.news = {
+            source: 'live',
+            sourceLabel: `RTS Info & Sport (flux officiels · ${nowStr})`,
+            date: nowStr,
+            ch: chItems,
+            world: wItems,
+            sport: spItems
+          };
+          newsSynced = true;
+        }
+      }
+    } catch (_) {}
+
+    if (!newsSynced) {
+      try {
+        const resNw = await fetch('./news.json', { cache: 'no-store' });
+        if (resNw.ok) {
+          const nwData = await resNw.json();
+          if (nwData && typeof nwData === 'object') {
+            nwData.source = nwData.source || 'local';
+            nwData.sourceLabel = nwData.sourceLabel || `Fichier local news.json (${nwData.date || 'synchro'})`;
+            state.news = nwData;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // 8) Résultats sportifs & classements en direct
+    await syncSportsLive();
+
+    state.lastSync = nowIso;
+    saveState();
+    renderHome();
+    if (!document.getElementById('view-r1').classList.contains('hidden')) renderR1();
+    if (!document.getElementById('view-r2').classList.contains('hidden')) renderR2();
+    toast(dailyUpdated > 0 ? 'Synchronisation réussie + nouveaux contenus du jour !' : 'Synchronisation réussie !');
+  } catch (e) {
+    state.lastSync = nowIso;
+    saveState();
+    renderHome();
+    if (!document.getElementById('view-r1').classList.contains('hidden')) renderR1();
+    if (!document.getElementById('view-r2').classList.contains('hidden')) renderR2();
+    toast('Mode hors ligne : contenus du jour & données locales mis à jour.');
+  } finally {
+    if (btn) btn.textContent = '🔄 Synchroniser';
+  }
+}
+
+let _speechQueue = [];
+let _speechActive = false;
+let _speechTimer = null;
+window._activeUtterance = null;
+
+function splitSpeechChunks(text, maxLen = 240) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const parts = clean.match(/[^.!?…]+[.!?…]*|[^.!?…]+$/g) || [clean];
+  const chunks = [];
+  let buf = '';
+  for (const part of parts) {
+    const p = part.trim();
+    if (!p) continue;
+    if ((buf + ' ' + p).trim().length <= maxLen) {
+      buf = (buf ? buf + ' ' : '') + p;
+    } else {
+      if (buf) chunks.push(buf);
+      if (p.length <= maxLen) {
+        buf = p;
+      } else {
+        for (let i = 0; i < p.length; i += maxLen) {
+          chunks.push(p.slice(i, i + maxLen));
+        }
+        buf = '';
+      }
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks;
+}
+
+function finishSpeechQueue() {
+  _speechActive = false;
+  _speechQueue = [];
+  window._activeUtterance = null;
+  if (_speechTimer) { clearTimeout(_speechTimer); _speechTimer = null; }
+  const stopBtn = document.getElementById('btnStopVoice');
+  if (stopBtn) stopBtn.classList.add('hidden');
+}
+
+function pickBestVoice(lang) {
+  const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+  if (!voices.length) return null;
+  const target = lang.toLowerCase();
+  const prefix = target.split('-')[0];
+  const candidates = voices.filter(v => (v.lang || '').toLowerCase().startsWith(prefix));
+  if (!candidates.length) return null;
+  const scoreVoice = (v) => {
+    const n = (v.name || '').toLowerCase();
+    const l = (v.lang || '').toLowerCase();
+    let s = 0;
+    if (l === target) s += 10;
+    else if (l === 'fr-fr' || l === 'fr-ch' || l === 'fr-ca') s += 6;
+    if (n.includes('premium')) s += 40;
+    if (n.includes('enhanced') || n.includes('amélior')) s += 35;
+    if (n.includes('neural') || n.includes('natural') || n.includes('naturel')) s += 35;
+    if (n.includes('google')) s += 20;
+    if (n.includes('siri')) s += 25;
+    if (n.includes('thomas') || n.includes('audrey') || n.includes('amélie') || n.includes('amelie') || n.includes('denise') || n.includes('henri')) s += 12;
+    if (n.includes('compact') || n.includes('espeak')) s -= 20;
+    if (!v.localService) s += 5;
+    return s;
+  };
+  candidates.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  return candidates[0];
+}
+
+function speakNextChunk(lang) {
+  if (!_speechActive || !_speechQueue.length) {
+    finishSpeechQueue();
+    return;
+  }
+  const chunk = _speechQueue.shift();
+  const u = new SpeechSynthesisUtterance(chunk);
+  u.lang = lang;
+  u.rate = lang.startsWith('fr') ? 0.96 : 0.95;
+  u.pitch = 1.02;
+  window._activeUtterance = u;
+  const match = pickBestVoice(lang);
+  if (match) u.voice = match;
+  let settled = false;
+  const advance = () => {
+    if (settled) return;
+    settled = true;
+    if (_speechTimer) { clearTimeout(_speechTimer); _speechTimer = null; }
+    setTimeout(() => speakNextChunk(lang), 180);
+  };
+  u.onend = advance;
+  u.onerror = (ev) => {
+    if (ev && ev.error === 'interrupted') { finishSpeechQueue(); return; }
+    advance();
+  };
+  const estMs = Math.max(3500, chunk.length * 95);
+  _speechTimer = setTimeout(() => {
+    if (_speechActive && window.speechSynthesis.speaking) {
+      try { window.speechSynthesis.pause(); window.speechSynthesis.resume(); } catch (_) {}
+    }
+    advance();
+  }, estMs);
+  try { window.speechSynthesis.speak(u); } catch (_) { advance(); }
+}
+
+function readText(txt, lang='fr-CH') {
+  if (!('speechSynthesis' in window)) { toast('Synthèse vocale non supportée.'); return; }
+  const chunks = splitSpeechChunks(txt, 240);
+  if (!chunks.length) { toast('Aucun texte à lire.'); return; }
+  finishSpeechQueue();
+  try { window.speechSynthesis.cancel(); } catch (_) {}
+  _speechQueue = chunks;
+  _speechActive = true;
+  const stopBtn = document.getElementById('btnStopVoice');
+  if (stopBtn) stopBtn.classList.remove('hidden');
+  toast('Lecture voiture démarrée…');
+  setTimeout(() => speakNextChunk(lang), 120);
+}
+
+function stopSpeech() {
+  finishSpeechQueue();
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+}
+
+function getR1Text() {
+  const favStations = state.ski.filter(s => state.skiFavs.includes(s.id) && s.temp !== null)
+    .map(s => `${s.name} ${s.temp} degrés`).join(', ');
+  const skiTxt = favStations ? `Stations favorites : ${favStations}.` : '';
+  return `Debrief du jour. Blague : ${getCurrentDailyItem('joke').text}. Météo : Echallens ${state.weather.echallens.temp} degrés, Lausanne ${state.weather.lausanne.temp} degrés. ${skiTxt} Actualités : ${(Array.isArray(state.news) ? state.news : [...(state.news.ch || []), ...(state.news.world || [])]).map(x => String(x).replace(/<[^>]*>/g, '')).join('. ')}. Sports : ${(Array.isArray(state.sports) && state.sports.length && typeof state.sports[0] === 'object') ? state.sports.map(g => g.league + ', ' + g.label + ' : ' + g.matches.map(m => m.match + ' ' + m.score).join(', ')).join('. ') : state.sports.join('. ')}. Horoscope Cancer : ${state.horoscope.Cancer}. Capricorne : ${state.horoscope.Capricorne}. Scorpion : ${state.horoscope.Scorpion}. Journée mondiale : ${state.daily.worldDay || getWorldDayForToday()}.`;
+}
+function getR2Text() {
+  const q = getCurrentDailyItem('quote');
+  const p = getCurrentDailyItem('proverb');
+  return `Culture générale. Citation de ${q.author} : ${q.text}. Dicton de ${p.country} : ${p.text}. Anecdote suisse : ${getCurrentDailyItem('anecdote').text}. Histoire romande : ${getCurrentDailyItem('storyCH').text}. Événement suisse : ${getCurrentDailyItem('eventCH').text}. Histoire du monde : ${getCurrentDailyItem('storyWorld').text}.`;
+}
+function readSection(n) { readText(n === 1 ? getR1Text() : getR2Text()); }
+function readSections1And2() { readText(getR1Text() + ' ' + getR2Text()); }
+
+// LEARNING ENGINE
+function setLang(l) {
+  currentLang = l;
+  document.getElementById('tab-de').classList.toggle('active', l === 'de');
+  document.getElementById('tab-en').classList.toggle('active', l === 'en');
+  document.getElementById('sessionArea').classList.add('hidden');
+  renderR3Header();
+}
+function setMode(m) {
+  currentMode = m;
+  document.getElementById('mode-daily').classList.toggle('active', m === 'daily');
+  document.getElementById('mode-intensive').classList.toggle('active', m === 'intensive');
+}
+function setLevel(lvl) {
+  state.langLevel[currentLang] = lvl;
+  saveState();
+  renderR3Header();
+}
+function renderR3Header() {
+  const lvl = state.langLevel[currentLang] || 'A1';
+  document.getElementById('langLevelBadge').textContent = `Niveau ${lvl}`;
+  ['A1','A2','B1'].forEach(x => document.getElementById('lvl-'+x).classList.toggle('active', lvl === x));
+  const deck = state.decks[currentLang] || [];
+  const mastered = deck.filter(c => (state.srs[c.id]?.box || 0) >= 2).length;
+  document.getElementById('srsSummary').textContent = `${deck.length} cartes dans le deck · ${mastered} maîtrisée(s) (règle 80/20 : révision prioritaire des mots fragiles).`;
+}
+
+function buildSession() {
+  const lvl = state.langLevel[currentLang] || 'A1';
+  const deck = state.decks[currentLang] || [];
+  const targetCount = currentMode === 'daily' ? 5 : 8;
+  const sorted = [...deck].sort((a,b) => {
+    const ba = state.srs[a.id]?.box || 0;
+    const bb = state.srs[b.id]?.box || 0;
+    const la = a.lvl === lvl ? 0 : 1;
+    const lb = b.lvl === lvl ? 0 : 1;
+    return (ba + la*0.5) - (bb + lb*0.5);
+  });
+  return sorted.slice(0, Math.min(targetCount, sorted.length));
+}
+
+function startSession() {
+  sessionCards = buildSession();
+  sessionIdx = 0;
+  sessionCorrect = 0;
+  cardFlipped = false;
+  document.getElementById('sessionArea').classList.remove('hidden');
+  renderSessionCard();
+}
+function resetCurrentCardView() { startSession(); }
+
+function renderSessionCard() {
+  if (sessionIdx >= sessionCards.length) {
+    finishSession();
+    return;
+  }
+  const c = sessionCards[sessionIdx];
+  document.getElementById('sessionStepTitle').textContent = `Thème : ${c.theme} (${c.lvl})`;
+  document.getElementById('sessionCounter').textContent = `${sessionIdx + 1} / ${sessionCards.length}`;
+  document.getElementById('sessionProgress').style.width = `${(sessionIdx / sessionCards.length) * 100}%`;
+  document.getElementById('sessionContent').innerHTML = `
+    <div class="flashcard" onclick="flipCard()">
+      <div class="fc-word">${cardFlipped ? c.back : c.front}</div>
+      <div class="fc-sub">${cardFlipped ? c.ex : 'Touchez pour retourner la carte'}</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-soft btn-sm" onclick="event.stopPropagation(); readCurrentCard('front')">🔊 Écouter mot</button>
+      <button class="btn btn-soft btn-sm" onclick="event.stopPropagation(); readCurrentCard('ex')">🎧 Écouter phrase</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn btn-warn" style="flex:1;justify-content:center;" onclick="answerCard(false)">😕 À revoir</button>
+      <button class="btn btn-accent" style="flex:1;justify-content:center;" onclick="answerCard(true)">✅ Je sais</button>
+    </div>
+  `;
+}
+
+function readCurrentCard(field) {
+  const c = sessionCards[sessionIdx];
+  if (!c) return;
+  const speechLang = currentLang === 'de' ? 'de-CH' : 'en-GB';
+  readText(String(c[field] || ''), speechLang);
+}
+
+function flipCard() {
+  cardFlipped = !cardFlipped;
+  renderSessionCard();
+}
+
+function answerCard(ok) {
+  const c = sessionCards[sessionIdx];
+  if (!state.srs[c.id]) state.srs[c.id] = { box: 0, ok: 0, fail: 0 };
+  if (ok) {
+    state.srs[c.id].box = Math.min(3, state.srs[c.id].box + 1);
+    state.srs[c.id].ok += 1;
+    sessionCorrect++;
+  } else {
+    state.srs[c.id].box = 0;
+    state.srs[c.id].fail += 1;
+  }
+  state.srs[c.id].last = Date.now();
+  sessionIdx++;
+  cardFlipped = false;
+  saveState();
+  renderSessionCard();
+}
+
+function finishSession() {
+  const mins = currentMode === 'daily' ? 12 : 25;
+  const xp = currentMode === 'daily' ? 20 : 45;
+  const today = localDateKey();
+  if (state.stats.lastStudyDate !== today) {
+    state.stats.streak += 1;
+    state.stats.lastStudyDate = today;
+  }
+  state.stats.bestStreak = Math.max(state.stats.bestStreak || 0, state.stats.streak);
+  state.stats.minutes += mins;
+  state.stats.xp += xp;
+  state.stats.sessions = (state.stats.sessions || 0) + 1;
+  if (currentMode === 'daily') state.stats.dailySessions = (state.stats.dailySessions || 0) + 1;
+  else state.stats.intensiveSessions = (state.stats.intensiveSessions || 0) + 1;
+  if (!state.stats.history) state.stats.history = {};
+  state.stats.history[today] = (state.stats.history[today] || 0) + mins;
+  const pct = Math.round((sessionCorrect / sessionCards.length) * 100);
+  let levelMsg = '';
+  if (pct >= 85 && state.langLevel[currentLang] !== 'B1') {
+    const next = state.langLevel[currentLang] === 'A1' ? 'A2' : 'B1';
+    levelMsg = `<div style="margin-top:10px;"><span class="badge badge-green">Bravo (${pct}%) ! Vous pouvez passer au niveau ${next}.</span></div>`;
+  }
+  saveState();
+  renderHome();
+  renderR3Header();
+  document.getElementById('sessionProgress').style.width = '100%';
+  document.getElementById('sessionContent').innerHTML = `
+    <div style="text-align:center;padding:16px 0;">
+      <div style="font-size:2rem;">🎉</div>
+      <div style="font-weight:800;font-size:1.1rem;">Séance terminée !</div>
+      <div class="muted">${sessionCorrect}/${sessionCards.length} réussies (${pct}%) · +${mins} min · +${xp} XP</div>
+      ${levelMsg}
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="document.getElementById('sessionArea').classList.add('hidden')">Fermer</button>
+    </div>
+  `;
+}
+
+function importDeckJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const arr = JSON.parse(e.target.result);
+      if (!Array.isArray(arr)) throw new Error('Format tableau attendu');
+      state.decks[currentLang] = [...(state.decks[currentLang] || []), ...arr];
+      saveState();
+      renderR3Header();
+      toast(`${arr.length} carte(s) ajoutée(s) en ${currentLang.toUpperCase()} !`);
+    } catch (err) { toast('Erreur : fichier JSON invalide.'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function renderR4() {
+  document.getElementById('st-streak').textContent = state.stats.streak || 0;
+  document.getElementById('st-best-streak').textContent = state.stats.bestStreak || state.stats.streak || 0;
+  document.getElementById('st-sessions').textContent = state.stats.sessions || 0;
+  document.getElementById('st-minutes').textContent = state.stats.minutes || 0;
+  document.getElementById('r4-xp').textContent = `${state.stats.xp || 0} XP`;
+  let totalOk = 0, totalFail = 0, fragile = 0, masteredAll = 0;
+  Object.values(state.srs).forEach(s => {
+    totalOk += (s.ok || 0);
+    totalFail += (s.fail || 0);
+    if ((s.box || 0) >= 2) masteredAll++;
+    else fragile++;
+  });
+  const totalAns = totalOk + totalFail;
+  document.getElementById('st-accuracy').textContent = totalAns > 0 ? `${Math.round((totalOk / totalAns) * 100)}%` : '--%';
+  const days = [];
+  const todayStr = localDateKey();
+  const hist = state.stats.history || {};
+  let weekSum = 0, maxMin = 15;
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = localDateKey(d);
+    const lbl = d.toLocaleDateString('fr-CH', { weekday: 'short' }).replace('.', '').slice(0, 2);
+    const min = hist[key] || 0;
+    weekSum += min;
+    if (min > maxMin) maxMin = min;
+    days.push({ key, lbl, min, isToday: key === todayStr });
+  }
+  document.getElementById('r4-week-total').textContent = `${weekSum} min`;
+  document.getElementById('r4-week-chart').innerHTML = days.map(d => {
+    const h = d.min > 0 ? Math.max(12, Math.round((d.min / maxMin) * 62)) : 4;
+    const cls = d.isToday ? 'week-bar today' : (d.min > 0 ? 'week-bar filled' : 'week-bar');
+    return `<div class="week-col"><div class="week-val">${d.min > 0 ? d.min : ''}</div><div class="${cls}" style="height:${h}px;"></div><div class="week-lbl">${d.lbl}</div></div>`;
+  }).join('');
+  document.getElementById('r4-mode-split').textContent = `Répartition : ${state.stats.dailySessions || 0} séance(s) Quotidien · ${state.stats.intensiveSessions || 0} séance(s) Intensif`;
+  const deDeck = state.decks.de || [], enDeck = state.decks.en || [];
+  const mDE = deDeck.filter(c => (state.srs[c.id]?.box || 0) >= 2).length;
+  const mEN = enDeck.filter(c => (state.srs[c.id]?.box || 0) >= 2).length;
+  const pDE = deDeck.length ? Math.round((mDE / deDeck.length) * 100) : 0;
+  const pEN = enDeck.length ? Math.round((mEN / enDeck.length) * 100) : 0;
+  document.getElementById('st-lvl-de').textContent = state.langLevel.de || 'A1';
+  document.getElementById('st-lvl-en').textContent = state.langLevel.en || 'A1';
+  document.getElementById('st-mastered-de-txt').textContent = `${mDE} / ${deDeck.length} (${pDE}%)`;
+  document.getElementById('st-mastered-en-txt').textContent = `${mEN} / ${enDeck.length} (${pEN}%)`;
+  document.getElementById('bar-de').style.width = `${pDE}%`;
+  document.getElementById('bar-en').style.width = `${pEN}%`;
+  document.getElementById('r4-cards-breakdown').textContent = `Total cartes actives : ${masteredAll} maîtrisée(s) · ${fragile} à revoir`;
+  const cultureCount = ['jokes','quotes','proverbs','anecdotesCH','storiesCH','eventsCH','storiesWorld'].reduce((acc, k) => acc + ((state.seen[k] || []).length), 0);
+  document.getElementById('st-culture-seen').textContent = cultureCount;
+  document.getElementById('st-favs-count').textContent = state.favs.length;
+  document.getElementById('st-skifavs-count').textContent = (state.skiFavs || []).length;
+  const badges = [
+    { name: 'Premier pas', ok: state.stats.minutes >= 12 },
+    { name: 'Régulier (3 jours)', ok: (state.stats.bestStreak || state.stats.streak) >= 3 },
+    { name: 'Semaine parfaite (7j)', ok: (state.stats.bestStreak || state.stats.streak) >= 7 },
+    { name: 'Immersion (60 min)', ok: state.stats.minutes >= 60 },
+    { name: 'Mode Intensif', ok: (state.stats.intensiveSessions || 0) >= 1 },
+    { name: 'Polyglotte', ok: mDE >= 3 && mEN >= 3 },
+    { name: 'Curieux (10 lectures)', ok: cultureCount >= 10 },
+    { name: 'Skieur connecté', ok: (state.skiFavs || []).length >= 3 }
+  ];
+  document.getElementById('r4-badges').innerHTML = badges.map(b => `<span class="badge ${b.ok ? 'badge-green' : 'badge-gray'}" style="margin:3px;">${b.ok ? '🏅' : '🔒'} ${b.name}</span>`).join('');
+  document.getElementById('r4-favs').innerHTML = state.favs.length ? state.favs.map(f => `<div class="list-item">${f}</div>`).join('') : '<div class="muted">Aucun favori enregistré pour le moment.</div>';
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = `quotidien-backup-${localDateKey()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Sauvegarde JSON téléchargée !');
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      const base = defaultState();
+      state = Object.assign(base, data, {
+        daily: Object.assign(base.daily, data.daily || {}),
+        seen: Object.assign(base.seen, data.seen || {}),
+        stats: Object.assign(base.stats, data.stats || {})
+      });
+      saveState();
+      ensureDailyItems(false);
+      renderHome();
+      toast('Sauvegarde restaurée avec succès !');
+    } catch (err) { toast('Erreur lors de la restauration.'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+let currentStandingsTab = 'nl';
+function setStandingsTab(tab) {
+  currentStandingsTab = tab;
+  ['nl','nhl_e','nhl_w','sl','lp'].forEach(k => {
+    const el = document.getElementById('st-tab-' + k);
+    if (el) el.classList.toggle('active', k === tab);
+  });
+  renderStandings();
+}
+function renderStandings() {
+  const wrap = document.getElementById('r1-standings');
+  if (!wrap) return;
+  const rows = (state.standings && state.standings[currentStandingsTab]) || [];
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="muted">Aucun classement disponible.</div>';
+    return;
+  }
+  wrap.innerHTML = `<table class="standings-table"><thead><tr><th>#</th><th>Équipe</th><th class="num">MJ</th><th class="num">Pts</th><th class="num">+/-</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.pos}</td><td>${r.team}</td><td class="num">${r.gp}</td><td class="num"><strong>${r.pts}</strong></td><td class="num">${r.diff}</td></tr>`).join('') +
+    `</tbody></table>`;
+}
+
+function setNewsFilter(f) {
+  state.newsFilter = f;
+  ['all','ch','world','sport'].forEach(k => {
+    const el = document.getElementById('news-flt-' + k);
+    if (el) el.classList.toggle('active', k === f);
+  });
+  saveState();
+  renderNews();
+}
+function renderNews() {
+  const wrap = document.getElementById('r1-news');
+  if (!wrap) return;
+  const f = state.newsFilter || 'all';
+  const badge = document.getElementById('newsSyncBadge');
+  const meta = document.getElementById('newsSourceMeta');
+  if (Array.isArray(state.news)) {
+    const top10 = state.news.slice(0, 10);
+    if (badge) { badge.textContent = `Top ${top10.length}`; badge.className = 'badge badge-gray'; }
+    if (meta) meta.textContent = 'Source : liste locale personnalisée';
+    wrap.innerHTML = top10.map(n => `<div class="list-item">${n}</div>`).join('');
+    return;
+  }
+  const ch = (state.news.ch || []).slice(0, 5);
+  const world = (state.news.world || []).slice(0, 5);
+  const sport = (state.news.sport || []).slice(0, 10);
+  const countDisplayed = f === 'sport' ? sport.length : (f === 'ch' ? ch.length : (f === 'world' ? world.length : ch.length + world.length));
+  const src = state.news.source || 'embedded';
+  if (badge) {
+    if (src === 'live') { badge.textContent = `RTS en direct · Top ${countDisplayed}`; badge.className = 'badge badge-green'; }
+    else if (src === 'local') { badge.textContent = `news.json · Top ${countDisplayed}`; badge.className = 'badge'; }
+    else { badge.textContent = `Hors ligne · Top ${countDisplayed}`; badge.className = 'badge badge-amber'; }
+  }
+  if (meta) {
+    meta.textContent = state.news.sourceLabel ? `Source : ${state.news.sourceLabel}` : 'Source : données embarquées (touchez « Synchroniser » pour RTS Info & Sport en direct)';
+  }
+  let htmlOut = '';
+  if (f === 'all' || f === 'ch') {
+    htmlOut += `<div class="sport-group"><div class="sport-group-head"><span>🇨🇭 Suisse & Romandie</span><span class="badge badge-gray">${ch.length} titres</span></div>` +
+      ch.map(n => `<div class="list-item">${n}</div>`).join('') + `</div>`;
+  }
+  if (f === 'all' || f === 'world') {
+    htmlOut += `<div class="sport-group"><div class="sport-group-head"><span>🌐 Monde</span><span class="badge badge-gray">${world.length} titres</span></div>` +
+      world.map(n => `<div class="list-item">${n}</div>`).join('') + `</div>`;
+  }
+  if (f === 'sport') {
+    htmlOut += `<div class="sport-group"><div class="sport-group-head"><span>🏅 Actualités sportives (RTS Sport)</span><span class="badge badge-gray">${sport.length} titres</span></div>` +
+      sport.map(n => `<div class="list-item">${n}</div>`).join('') + `</div>`;
+  }
+  wrap.innerHTML = htmlOut || '<div class="muted">Aucune actualité disponible.</div>';
+}
+
+if ('speechSynthesis' in window) {
+  try { window.speechSynthesis.getVoices(); } catch (_) {}
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (_) {} };
+  }
+}
+
+ensureDailyItems(false);
+renderHome();
+</script>
+</body>
+</html>
