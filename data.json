@@ -1,95 +1,95 @@
 {
-  "generatedAt": "2026-12-29T07:49:43.671054+01:00",
-  "generatedLabel": "29.12.2026 07:49",
-  "yesterdayLabel": "28.12.2026",
+  "generatedAt": "2026-12-30T07:18:31.496960+01:00",
+  "generatedLabel": "30.12.2026 07:18",
+  "yesterdayLabel": "29.12.2026",
   "weather": {
     "source": "Open-Meteo (GitHub)",
     "echallens": {
-      "temp": 3,
+      "temp": 1,
       "desc": "Nuageux"
     },
     "lausanne": {
-      "temp": 6,
+      "temp": 3,
       "desc": "Nuageux"
     },
     "suisse": {
-      "temp": 4,
-      "desc": "Nuageux"
+      "temp": 2,
+      "desc": "Pluie/Averses"
     },
-    "week": "Prévision 7 jours (Echallens) : min -2°C / max 8°C (Open-Meteo)."
+    "week": "Prévision 7 jours (Echallens) : min -4°C / max 7°C (Open-Meteo)."
   },
   "pollen": {
     "season": false,
     "items": []
   },
   "skiTemps": {
-    "villars": 1,
-    "glacier3000": -2,
-    "leysin": -1,
-    "mosses": -1,
-    "rochersdenaye": -3,
+    "villars": 2,
+    "glacier3000": 1,
+    "leysin": 1,
+    "mosses": 3,
+    "rochersdenaye": -1,
     "stcergue": 1,
-    "ladole": -2,
-    "rasses": 0,
-    "valleedejoux": 0,
-    "anzere": -1,
-    "belalp": -2,
+    "ladole": -1,
+    "rasses": -1,
+    "valleedejoux": 1,
+    "anzere": 1,
+    "belalp": -1,
     "eischoll": -3,
-    "dentblanche": -3,
-    "grimentz": -4,
+    "dentblanche": 0,
+    "grimentz": -2,
     "gspon": -3,
-    "jeizinen": 2,
-    "lauchernalp": -2,
-    "marecottes": 1,
+    "jeizinen": 1,
+    "lauchernalp": -1,
+    "marecottes": 3,
     "leukerbad": 0,
-    "mayens": -1,
+    "mayens": 0,
     "moosalp": -1,
-    "nax": -2,
-    "ovronnaz": 0,
-    "rosswald": -1,
-    "saasalmagell": -4,
-    "saasfee": -4,
-    "stluc": 1,
-    "unterbaech": -4,
-    "vercorin": -5,
-    "visperterminen": 0,
-    "crans": -1
+    "nax": 0,
+    "ovronnaz": -1,
+    "rosswald": 0,
+    "saasalmagell": 4,
+    "saasfee": 4,
+    "stluc": 2,
+    "unterbaech": -3,
+    "vercorin": -4,
+    "visperterminen": -2,
+    "crans": 1
   },
   "news": {
     "source": "live",
-    "sourceLabel": "RTS Info & Sport (flux officiels · 29.12.2026 07:49)",
-    "date": "29.12.2026 07:49",
+    "sourceLabel": "RTS Info & Sport (flux officiels · 30.12.2026 07:18)",
+    "date": "30.12.2026 07:18",
     "ch": [
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/feux-d-artifice-aucun-changement-pour-le-nouvel-an-2027-29460809.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Feu vert pour les fusées à Nouvel An malgré la récente votation</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/ces-dix-personnalites-suisses-qui-nous-ont-quittes-en-2026-29458034.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ces dix personnalités suisses qui nous ont quittés en 2026</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/crash-du-ju-52-le-ministere-public-classe-l-enquete-29460563.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Le Ministère public de la Confédération classe l'enquête sur le crash du Ju-52</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/femmes-medecins-un-programme-pour-allier-carriere-et-famille-29459994.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Un programme veut aider les femmes médecins à concilier leur carrière et la parentalité</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/accords-suisse-ue-fronde-des-sections-romandes-du-plr-29459876.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les sections romandes du PLR se fâchent avec la direction suisse au sujet des accords avec l'UE</strong></a> <span class=\"muted\">(27 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/les-jeunes-liberaux-radicaux-veulent-une-baisse-d-impots-pour-qui-maitrise-deux-langues-nationales-29462003.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Et si les Suisses qui parlent une autre langue nationale payaient moins d'impôts?</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/la-poste-distribue-38-millions-de-colis-entre-novembre-et-noel-29461804.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>La Poste a distribué 38 millions de colis entre novembre et Noël</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/beat-jans-envisage-des-peines-reduites-pour-les-repentis-29461576.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Beat Jans étudie la possibilité de collaborer avec des mafieux en échange de peines réduites</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/cyberattaque-les-perturbations-se-prolongent-pour-les-tl-et-les-tpg-29461214.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les perturbations numériques se prolongent pour les usagers des TL et des TPG</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2026/article/feux-d-artifice-aucun-changement-pour-le-nouvel-an-2027-29460809.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Feu vert pour les fusées à Nouvel An malgré la récente votation</strong></a> <span class=\"muted\">(28 Dec 2026)</span>"
     ],
     "world": [
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/amerique-latine-l-histoire-des-interventions-des-etats-unis-29460369.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les opérations militaires en Amérique latine, une longue tradition étasunienne</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/finlande-la-russie-s-excuse-apres-l-intrusion-d-un-missile-29461063.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>La Russie s'excuse pour le missile qui a pénétré dans l'espace aérien finlandais</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/minute-par-minute/29460160.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Cuba ne dialoguera pas avec les Etats-Unis sous la \"pression, la contrainte ou des actes d'intimidation\"</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/effondrement-d-un-immeuble-a-leverkusen-au-moins-deux-morts-29460724.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Au moins deux morts dans l'effondrement d'un immeuble à Leverkusen en Allemagne</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/beyrouth-trois-explosions-dues-a-un-accident-industriel-29460095.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>A Beyrouth, un incendie provoque de puissantes explosions dans un fief du Hezbollah</strong></a> <span class=\"muted\">(28 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/leverkusen-4-morts-apres-l-effondrement-d-un-immeuble-29462168.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Le bilan s'alourdit après l'effondrement d'un immeuble en Allemagne, un suspect \"grièvement blessé\"</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/iss-mission-de-reparation-reussie-29462091.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Mission réussie pour la réparation à l'extérieur de la Station spatiale internationale</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/grece-les-reseaux-sociaux-interdits-aux-moins-de-15-ans-29461884.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>La Grèce interdira les réseaux sociaux aux moins de 15 ans dès le 1er janvier</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/article/guerre-en-ukraine-echange-de-1400-prisonniers-prevu-29461887.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Echange de 1400 prisonniers russes et ukrainiens prévu les 30 et 31 décembre</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2026/minute-par-minute/29460160.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>\"La loi du plus fort\" ne doit pas l'emporter, exhorte le chef de l'ONU lors de la réunion du Conseil de sécurité sur Cuba</strong></a> <span class=\"muted\">(29 Dec 2026)</span>"
     ],
     "sport": [
-      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-davos-s-incline-2-1-contre-frolunda-29460646.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Davos également battu par Frölunda</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/ski/2026/article/coupe-du-monde-premier-depart-pour-juliette-fournier-29460947.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Premier départ en Coupe du monde pour Juliette Fournier mardi: \"Je ne m'y attendais pas\"</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/autres-sports/2026/article/tournee-des-4-tremplins-5-suisses-qualifies-a-oberstdorf-29459863.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Saut à skis - Tournée des 4 Tremplins - Les Suisses qualifiés pour le concours principal à Oberstdorf</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-langnau-bat-tampere-et-file-en-demi-finales-29460639.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Langnau s'impose contre Tampere et file en demi-finales</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/geant-de-gosau-vanessa-kasper-s-offre-son-premier-podium-29460593.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Géant de Gosau - Vanessa Kasper, le podium de la ténacité. \"Enfin, j'ai envie de dire\"</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/descente-de-bormio-marco-odermatt-l-emporte-avec-emotion-29460566.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Descente de Bormio - Marco Odermatt: \"Il y avait beaucoup de pression. C'est un grand soulagement\"</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/geant-de-gosau-vanessa-kasper-3e-victoire-de-zrinka-ljutic-29460159.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Géant de Gosau - Vanessa Kasper superbe 3e, victoire de Zrinka Ljutic</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/descente-de-bormio-marco-odermatt-s-impose-sur-le-stelvio-29460145.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Descente de Bormio - Marco Odermatt tient sa première victoire en descente sur la mythique Stelvio</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/natation-les-europeens-2027-n-auront-pas-lieu-a-bale-29460391.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Natation - Les Européens 2027 n'auront pas lieu à Bâle</strong></a> <span class=\"muted\">(28 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/2026/article/geant-de-gosau-zrinka-ljutic-mene-la-1re-manche-kasper-7e-29460143.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Géant de Gosau - Zrinka Ljutic remporte la première manche, Vanessa Kasper meilleure Suissesse. Deuxième tracé à suivre dès 13h00 sur RTS2</strong></a> <span class=\"muted\">(28 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-les-us-selects-rejoignent-langnau-en-demies-29461817.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Les US Collegiate Selects rejoignent Langnau en demi-finales</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/football/2026/article/premier-league-elvedi-marque-leeds-s-impose-5-0-a-hull-29462108.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Premier League - Elvedi marque et Leeds monte au pied du podium après sa victoire 5-0 à Hull</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/mondial-m20-la-suisse-s-incline-4-1-contre-la-tchequie-29461822.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Hockey - Mondial M20 - Rien à faire pour les jeunes Suisses contre la Tchéquie</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/autres-sports/2026/article/tournee-des-4-tremplins-gregor-deschwanden-4e-a-oberstdorf-29461818.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Saut à skis - Tournée des 4 Tremplins - Gregor Deschwanden quatrième à Oberstdorf!</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-battu-4-3-par-tampere-davos-est-elimine-29461813.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Battu par Tampere, Davos ne disputera pas les demi-finales</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/2026/article/super-g-de-bormio-lenz-hachler-3e-au-cote-de-marco-odermatt-29461740.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Super-G de Bormio - \"Je n'y crois pas\", lance Lenz Hächler après sa performance majuscule</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/2026/article/slalom-de-gosau-111e-victoire-de-mikaela-shiffrin-29461247.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Slalom de Gosau - 111e victoire de Mikaela Shiffrin, Camille Rast hors du top-10</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/2026/article/super-g-de-bormio-stefan-rogentin-2e-marco-odermatt-3e-29461205.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Super-G de Bormio - Rogentin, Odermatt et la surprise Hächler sur le podium derrière l'intouchable Haaser</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/2026/article/slalom-de-gosau-swenn-larsson-mene-la-1re-manche-rast-8e-29461196.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Slalom de Gosau - Swenn-Larsson remporte la première manche, les Suissesses en retrait. Second tracé à suivre dès 13h00 sur RTS 2</strong></a> <span class=\"muted\">(29 Dec 2026)</span>",
+      "<a href=\"https://www.rts.ch/sport/2026/article/nhl-akira-schmid-et-florida-battent-nashville-3-2-29461178.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>NHL - Akira Schmid brille face aux Predators de Roman Josi</strong></a> <span class=\"muted\">(29 Dec 2026)</span>"
     ]
   },
   "sports": [
     {
       "league": "🏒 NHL (heure suisse)",
-      "date": "28.12.2026",
+      "date": "29.12.2026",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -97,7 +97,7 @@
     },
     {
       "league": "🇨🇭 Super League (CH)",
-      "date": "28.12.2026",
+      "date": "29.12.2026",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -105,7 +105,7 @@
     },
     {
       "league": "⚽ Liga Portugal",
-      "date": "28.12.2026",
+      "date": "29.12.2026",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -113,7 +113,7 @@
     },
     {
       "league": "🏒 National League (CH)",
-      "date": "28.12.2026",
+      "date": "29.12.2026",
       "status": "offline",
       "label": "Hors ligne",
       "matches": [],
