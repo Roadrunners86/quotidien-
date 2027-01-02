@@ -1,95 +1,95 @@
 {
-  "generatedAt": "2027-01-01T07:21:51.148117+01:00",
-  "generatedLabel": "01.01.2027 07:21",
-  "yesterdayLabel": "31.12.2026",
+  "generatedAt": "2027-01-02T07:08:14.336886+01:00",
+  "generatedLabel": "02.01.2027 07:08",
+  "yesterdayLabel": "01.01.2027",
   "weather": {
     "source": "Open-Meteo (GitHub)",
     "echallens": {
-      "temp": 2,
-      "desc": "Nuageux"
+      "temp": 3,
+      "desc": "Pluie/Averses"
     },
     "lausanne": {
-      "temp": 4,
-      "desc": "Nuageux"
+      "temp": 5,
+      "desc": "Pluie/Averses"
     },
     "suisse": {
       "temp": 3,
-      "desc": "Dégagé"
+      "desc": "Pluie/Averses"
     },
-    "week": "Prévision 7 jours (Echallens) : min -4°C / max 10°C (Open-Meteo)."
+    "week": "Prévision 7 jours (Echallens) : min -4°C / max 8°C (Open-Meteo)."
   },
   "pollen": {
     "season": false,
     "items": []
   },
   "skiTemps": {
-    "villars": -4,
-    "glacier3000": -5,
-    "leysin": -3,
-    "mosses": -4,
-    "rochersdenaye": -7,
-    "stcergue": -3,
-    "ladole": -6,
+    "villars": -1,
+    "glacier3000": -3,
+    "leysin": -1,
+    "mosses": -2,
+    "rochersdenaye": -6,
+    "stcergue": -1,
+    "ladole": -4,
     "rasses": -4,
-    "valleedejoux": -4,
-    "anzere": -5,
-    "belalp": -7,
-    "eischoll": -4,
-    "dentblanche": -8,
-    "grimentz": -5,
-    "gspon": -5,
+    "valleedejoux": -3,
+    "anzere": -3,
+    "belalp": -5,
+    "eischoll": -2,
+    "dentblanche": -4,
+    "grimentz": -3,
+    "gspon": -2,
     "jeizinen": -2,
-    "lauchernalp": -6,
-    "marecottes": -3,
-    "leukerbad": -4,
-    "mayens": -5,
-    "moosalp": -7,
-    "nax": -3,
-    "ovronnaz": -4,
-    "rosswald": -6,
-    "saasalmagell": -6,
-    "saasfee": -6,
-    "stluc": -6,
-    "unterbaech": -5,
-    "vercorin": -4,
-    "visperterminen": -4,
-    "crans": -4
+    "lauchernalp": -3,
+    "marecottes": -1,
+    "leukerbad": -2,
+    "mayens": -4,
+    "moosalp": -5,
+    "nax": -1,
+    "ovronnaz": -2,
+    "rosswald": -4,
+    "saasalmagell": -3,
+    "saasfee": -3,
+    "stluc": -4,
+    "unterbaech": -3,
+    "vercorin": -2,
+    "visperterminen": -2,
+    "crans": -2
   },
   "news": {
     "source": "live",
-    "sourceLabel": "RTS Info & Sport (flux officiels · 01.01.2027 07:21)",
-    "date": "01.01.2027 07:21",
+    "sourceLabel": "RTS Info & Sport (flux officiels · 02.01.2027 07:08)",
+    "date": "02.01.2027 07:08",
     "ch": [
-      "<a href=\"https://www.rts.ch/info/regions/valais/2027/minute-par-minute/29461263.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>\"On est tous unis par le même drame\": à 1h27, les familles ont rendu hommage aux victimes de Crans-Montana</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/proces-eternit-stephan-schmidheiny-obtient-un-nouveau-proces-29463368.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les juges du procès Eternit doivent revoir leur copie, tranche la Cour de cassation</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/tempete-eric-des-vents-a-160-km-h-et-de-la-neige-en-suisse-29463124.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>La tempête Eric s'invite pour Nouvel An, avec des vents violents et d'importantes chutes de neige</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/la-confederation-alerte-sur-la-multiplication-d-escroqueries-aux-fausses-factures-29463164.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Comment se prémunir des piratages via des fausses factures envoyées par e-mail?</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/suisse/2026/article/retrospective-photo-2026-le-regard-de-laurent-gillieron-29462966.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Photojournalisme: \"On n'est pas obligé de tout voir pour comprendre\"</strong></a> <span class=\"muted\">(31 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/info/regions/valais/2027/minute-par-minute/29461263.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Une journée chargée en émotions en mémoire des 41 victimes de l'incendie de Crans-Montana</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2027/article/tempete-eric-des-rafales-a-138-km-h-et-de-la-neige-en-suisse-29463862.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Forts vents, neige, coupures de courant et trains à l'arrêt: la tempête Eric touche la Suisse</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2027/article/nez-rouge-plus-de-4-000-personnes-raccompagnees-au-nouvel-an-29464071.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Plus de 4000 personnes raccompagnées chez elles par Nez Rouge durant la nuit de Nouvel An</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2027/article/discours-du-nouvel-an-2027-ignazio-cassis-prone-la-confiance-29463719.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ignazio Cassis place 2027 sous le signe de la confiance et de la responsabilité</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2027/article/forfaits-de-ski-139-francs-la-journee-un-record-en-suisse-29462998.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>139 francs pour une journée de ski, un nouveau record constaté en Suisse</strong></a> <span class=\"muted\">(01 Jan 2027)</span>"
     ],
     "world": [
-      "<a href=\"https://www.rts.ch/info/monde/2027/article/donald-trump-la-famille-castro-va-bientot-quitter-cuba-29463627.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Donald Trump estime que la famille Castro va bientôt quitter Cuba</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/nouvel-an-2027-le-monde-bascule-dans-la-nouvelle-annee-29463534.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Le monde accueille l'année 2027 entre espoir et incertitudes</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/proces-eternit-stephan-schmidheiny-obtient-un-nouveau-proces-29463368.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Les juges du procès Eternit doivent revoir leur copie, tranche la Cour de cassation</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/onu-antonio-guterres-fait-ses-adieux-sans-successeur-designe-29463291.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>António Guterres fait ses adieux aux Nations unies sans successeur désigné</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/info/monde/2026/article/strasbourg-deux-hommes-arretes-apres-avoir-crie-allah-akbar-29463336.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Deux hommes arrêtés à Strasbourg après avoir crié \"Allah akbar\" dans la cathédrale et une église</strong></a> <span class=\"muted\">(31 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/info/monde/2027/article/cachemire-indien-au-moins-72-morts-apres-des-avalanches-29464116.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Au moins 72 morts après plusieurs avalanches dans le Cachemire indien</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2027/article/ukraine-et-russie-s-accusent-de-violer-la-treve-du-nouvel-an-29463979.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>La trêve du Nouvel An entre l'Ukraine et la Russie a pris fin</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2027/article/gaza-18-morts-dont-2-enfants-dans-des-frappes-israeliennes-29463978.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Au moins 18 morts, dont deux enfants, dans des frappes israéliennes dans la bande de Gaza</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2027/article/leon-xiv-le-pape-met-en-garde-contre-le-culte-du-pouvoir-29463810.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Léon XIV: \"Dans le tourbillon des changements, la soif de paix et de liberté grandit\"</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/monde/2027/article/donald-trump-la-famille-castro-va-bientot-quitter-cuba-29463627.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Donald Trump estime que la famille Castro va bientôt quitter Cuba</strong></a> <span class=\"muted\">(01 Jan 2027)</span>"
     ],
     "sport": [
-      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/mondial-m20-la-suisse-bat-la-lettonie-7-3-et-finit-3e-de-son-groupe-29463040.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Hockey - Mondial M20 - La Suisse termine la phase de groupes par un succès 7-3 contre la Lettonie</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/tennis/2026/article/sabalenka-aurait-engage-severin-luthi-comme-entraineur-29463417.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Tennis - Aryna Sabalenka aurait engagé Severin Lüthi comme entraîneur</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/autres-sports/2026/article/tournee-des-4-tremplins-tous-les-suisses-qualifies-a-garmisch-29463042.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Tournée des 4 Tremplins - Tous les Suisses se qualifient pour le concours du nouvel-An à Garmisch</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-les-us-selects-battent-frolunda-5-4-en-finale-29463037.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Les US Collegiate Selects remportent la 98e édition 5-4 contre Frölunda</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/autres-sports/2026/article/mathilde-gremaud-je-veux-des-tricks-jamais-vus-chez-les-femmes-29447845.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Grand entretien - Mathilde Gremaud: \"Je veux encore apprendre des tricks jamais ou très peu réalisés par des femmes\"</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/football/2026/article/omnisports-odermatt-manzambi-derron-et-hischier-ont-flambe-en-decembre-29459851.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Omnisports - Le mois de décembre des athlètes suisses - Marco Odermatt ressurgit, Johan Manzambi est intenable, Julie Derron enchaîne</strong></a> <span class=\"muted\">(31 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/articles/2026/article/premier-league-aston-villa-et-johan-manzambi-battus-4-2-par-liverpool-29462778.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Aston Villa et Johan Manzambi échouent face à Liverpool</strong></a> <span class=\"muted\">(30 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/coupe-spengler-langnau-battu-5-1-par-les-us-selects-en-demies-29462574.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Coupe Spengler - Battu par les US Collegiate Selects, Langnau s'arrête en demies</strong></a> <span class=\"muted\">(30 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/articles/2026/article/marcel-hirscher-au-depart-du-geant-de-kranjska-gora-29462690.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Marcel Hirscher participera au géant de Kranjska Gora</strong></a> <span class=\"muted\">(30 Dec 2026)</span>",
-      "<a href=\"https://www.rts.ch/articles/2026/article/steve-guerdat-s-impose-a-malines-en-coupe-du-monde-29462678.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Steve Guerdat boucle l'année par une victoire à Malines</strong></a> <span class=\"muted\">(30 Dec 2026)</span>"
+      "<a href=\"https://www.rts.ch/sport/football/2027/article/noah-okafor-premier-buteur-de-2027-en-premier-league-29464214.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Football - Noah Okafor premier buteur de l'année en Premier League</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/tennis/2027/article/united-cup-2027-la-suisse-renverse-la-pologne-a-perth-29464013.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Tennis - United Cup - La Suisse renverse la Pologne lors de la première journée</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/autres-sports/2027/article/tournee-des-4-tremplins-deschwanden-s-impose-a-garmisch-29464028.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Saut - Tournée des 4 Tremplins - Gregor Deschwanden remporte le concours du Nouvel-An à Garmisch-Partenkirchen!</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/ski/2027/article/marco-odermatt-sera-au-depart-du-geant-de-kranjska-gora-29464002.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Ski alpin - Géant de Kranjska Gora - Marco Odermatt sera finalement au départ à Kranjska Gora samedi</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/football/2027/article/johan-manzambi-j-espere-que-les-annees-a-venir-seront-meilleures-29463773.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Football - Johan Manzambi: \"J'espère que les années à venir seront encore meilleures\"</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/autres-sports/2027/article/tour-de-ski-johannes-klaebo-remporte-le-sprint-aux-rousses-29463777.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Fond - Tour de Ski - Klaebo lance idéalement sa quête d'un sixième sacre avant la tempête</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/autres-sports/2027/article/nba-yanic-niederhauser-inscrit-21-points-son-nouveau-record-29463729.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Basket - Le Fribourgeois Niederhäuser inscrit 21 points - nouveau record personnel en NBA - avec les Clippers</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/info/suisse/2027/article/forfaits-de-ski-139-francs-la-journee-un-record-en-suisse-29462998.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>139 francs pour une journée de ski, un nouveau record constaté en Suisse</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/football/2027/article/coups-de-c-ur-2026-werro-von-allmen-gotteron-et-manzambi-29460611.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Omnisports - Nos coups de cœur 2026 - Werro, von Allmen, Gottéron et Manzambi; voici nos 4 coups de cœur de l'année 2026</strong></a> <span class=\"muted\">(01 Jan 2027)</span>",
+      "<a href=\"https://www.rts.ch/sport/hockey/2026/article/mondial-m20-la-suisse-bat-la-lettonie-7-3-et-finit-3e-de-son-groupe-29463040.html?rts_source=rss_t\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none;\"><strong>Hockey - Mondial M20 - La Suisse termine la phase de groupes par un succès 7-3 contre la Lettonie</strong></a> <span class=\"muted\">(31 Dec 2026)</span>"
     ]
   },
   "sports": [
     {
       "league": "🏒 NHL (heure suisse)",
-      "date": "31.12.2026",
+      "date": "01.01.2027",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -97,7 +97,7 @@
     },
     {
       "league": "🇨🇭 Super League (CH)",
-      "date": "31.12.2026",
+      "date": "01.01.2027",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -105,7 +105,7 @@
     },
     {
       "league": "⚽ Liga Portugal",
-      "date": "31.12.2026",
+      "date": "01.01.2027",
       "status": "offline",
       "label": "Indisponible",
       "matches": [],
@@ -113,7 +113,7 @@
     },
     {
       "league": "🏒 National League (CH)",
-      "date": "31.12.2026",
+      "date": "01.01.2027",
       "status": "offline",
       "label": "Hors ligne",
       "matches": [],
